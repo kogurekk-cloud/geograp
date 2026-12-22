@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>社会科すしレーン</title>
+<style>
+:root{--ink:#142d37;--muted:#58717e;--bg:#f2f5f4;--panel:#fff;--teal:#087f82;--teal2:#095c69;--mint:#d9f0e7;--lime:#dbf679;--gold:#efb667;--red:#ba4849;--line:#d4e1e0;--shadow:0 18px 48px #15364112}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.5}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #32a2a0;outline-offset:3px}
+.shell{max-width:1080px;padding:0 24px;margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);padding:17px 0}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.015em;font-size:18px}
+.logo{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:var(--teal2);color:var(--lime);font-weight:900;font-size:23px;box-shadow:inset 0 -4px #0002}
+.head-note{font-size:12px;color:var(--muted);font-weight:700}
+main{padding:27px 0 50px}.hidden{display:none!important}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 24px}
+.eyebrow{color:var(--teal);font-weight:900;font-size:12px;letter-spacing:.12em;margin:0 0 8px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,42px);line-height:1.16;letter-spacing:-.03em}h2{font-size:22px}h3{font-size:16px}
+.desc{margin-top:9px;color:var(--muted);font-size:14px}
+.count{font-size:13px;color:var(--muted);white-space:nowrap;font-weight:700}
+.setup-grid{display:grid;grid-template-columns:1fr .86fr;gap:20px;align-items:stretch}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:24px}
+.label{font-size:13px;font-weight:850;display:block;margin:0 0 9px}
+.option-group{margin-bottom:21px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.choice{border:1px solid var(--line);background:#f7faf9;border-radius:11px;padding:10px 5px;font-size:14px;font-weight:750;white-space:nowrap;min-height:46px;transition:background .15s,transform .15s}
+.choice:hover{transform:translateY(-1px);border-color:var(--teal)}
+.choice[aria-pressed=true]{background:var(--teal2);color:#fff;border-color:var(--teal2);box-shadow:0 3px 0 #073e49}
+.choice small{display:block;font-size:11px;font-weight:500;opacity:.85;margin-top:3px}
+select{width:100%;padding:12px;background:#f7faf9;border:1px solid var(--line);border-radius:10px;font-weight:650}
+.switchrow{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--muted);margin:8px 0 20px}
+.switchrow label{display:flex;gap:7px;align-items:center;cursor:pointer}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--teal)}
+.primary,.secondary{border:0;padding:13px 20px;font-weight:850;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px}
+.primary{background:var(--lime);color:#173530;box-shadow:0 4px 0 #a9c44d}
+.primary:hover{background:#e7fa9b}.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #a9c44d}
+.secondary{border:1px solid var(--line);background:#fff;box-shadow:0 2px 0 #e2eae7}
+.secondary:hover{background:#eef7f3}.full{width:100%}
+.preview{border-radius:20px;background:#123c47;color:#fff;padding:22px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:17px;box-shadow:var(--shadow)}
+.preview::before{content:"";position:absolute;right:-70px;top:-80px;width:270px;height:270px;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 30px #ffffff08,0 0 0 60px #ffffff06;pointer-events:none}
+.preview-top{display:flex;justify-content:space-between;align-items:center;position:relative}
+.preview-top strong{font-size:15px}.preview-top span{color:#bce9de;font-size:12px}
+.example-card{background:#f9fffc;color:var(--ink);padding:20px 17px;border-radius:14px;border-top:5px solid #64bfa3;position:relative}
+.pill{font-size:11px;font-weight:850;display:inline-block;border-radius:100px;background:#dceee9;color:#24685b;padding:4px 10px}
+.example-word{font-size:31px;font-weight:900;text-align:center;letter-spacing:.025em;margin-top:12px}
+.example-reading{text-align:center;font-size:15px;color:var(--muted);margin:3px 0 10px}
+.example-roman{font-family:Consolas,"SFMono-Regular",monospace;text-align:center;letter-spacing:.04em;font-size:clamp(15px,2.6vw,23px);font-weight:800;color:#929da4;overflow-wrap:anywhere}
+.example-roman b{color:var(--teal);background:#d7f2e7}
+.sample-progress{height:7px;background:#d9e3e4;border-radius:9px;margin-top:14px;overflow:hidden}.sample-progress i{display:block;width:72%;height:100%;background:#4db79b}
+.example-hint{font-size:12px;color:#47646c;margin-top:12px;text-align:center}
+.how{display:grid;gap:11px;margin-top:auto}
+.how-line{display:flex;gap:10px;align-items:center;font-size:13px;color:#e2f0ee}
+.how-icon{width:27px;height:27px;display:grid;place-items:center;border:1px solid #ffffff35;border-radius:8px;color:var(--lime);font-weight:900;flex-shrink:0}
+.bestline{margin-top:15px;color:var(--muted);font-size:13px;text-align:center;font-weight:700}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px;flex-wrap:wrap}.game-mode{font-weight:800}
+.tiny{font-size:12px;color:var(--muted)}
+.game-buttons{display:flex;gap:7px}.game-buttons button{min-height:36px;padding:7px 12px;font-size:13px}
+.hud{display:grid;grid-template-columns:1.25fr 1.1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{padding:11px 14px;border:1px solid var(--line);border-radius:13px;background:white}
+.stat label{font-size:11px;font-weight:800;color:var(--muted);display:block}
+.stat strong{font-size:clamp(21px,3vw,32px);font-variant-numeric:tabular-nums;font-weight:900;line-height:1.25;display:block;white-space:nowrap}
+.stat strong small{font-size:13px;font-weight:700;color:var(--muted)}
+.stat.timer{background:#e3f5ed;border-color:#b7daca}.stat.urgent{background:#ffe4df;border-color:#f3b0a6;color:#a93738}
+.timebar{height:6px;border-radius:9px;background:#cbdcda;overflow:hidden;margin-top:6px}
+.timebar div{height:100%;width:100%;background:#218f80;border-radius:9px}
+.board{border-radius:21px;background:#123c47;color:#fff;padding:18px 22px 21px;box-shadow:var(--shadow);overflow:hidden}
+.board-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:#c9e6e2;font-size:12px;font-weight:750}
+.signal{display:flex;align-items:center;gap:7px}.signal-dot{width:9px;height:9px;background:#9de6aa;border-radius:50%;box-shadow:0 0 0 3px #9de6aa29}
+.chain-badge{color:#dff580;font-weight:900;font-size:14px}
+.road{display:flex;gap:10px;align-items:stretch;min-height:0}
+.active-card{flex:1;min-width:0;background:#fff;color:var(--ink);border-radius:14px;padding:17px 20px 20px;border-top:5px solid #63c7a1;position:relative;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .1s}
+.active-card.bad{background:#ffe4df;border-color:#e7706b}.active-card.good{animation:good .24s ease-out}@keyframes good{0%{transform:scale(.985);background:#dcf8dc}100%{transform:none;background:white}}
+.active-top{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-bottom:5px}
+.termtime{font-size:12px;color:var(--muted);font-weight:750;font-variant-numeric:tabular-nums}
+.word{font-weight:950;text-align:center;font-size:clamp(27px,4.4vw,46px);line-height:1.2;overflow-wrap:anywhere;margin:10px 0 6px}
+.reading{font-size:clamp(14px,1.8vw,19px);font-weight:650;color:var(--muted);text-align:center}
+.roman{font-family:Consolas,"SFMono-Regular",monospace;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;max-width:100%;font-weight:800;letter-spacing:.018em;font-size:clamp(19px,3.3vw,32px);line-height:1.4;margin:14px 0 12px;min-height:43px;overflow-wrap:anywhere}
+.roman .typed{color:#087f82}.roman .nextchar{color:#15343d;background:#d9f3bb;border-bottom:3px solid #239477;border-radius:4px}.roman .remaining{color:#9aa8ae}
+.hint{color:var(--muted);font-size:13px;text-align:center;min-height:2.4em;display:flex;align-items:center}
+.wordbar{width:100%;height:7px;border-radius:9px;background:#e1e9e7;overflow:hidden;margin-top:12px}.wordbar div{height:100%;background:#5bbd9d;border-radius:9px;width:100%}
+.upcoming{flex:0 0 26%;min-width:108px;display:flex;flex-direction:column;gap:10px}
+.next-card{flex:1;display:flex;flex-direction:column;justify-content:center;background:#23515c;border:1px solid #ffffff17;border-radius:13px;padding:10px 12px;color:#e2f0ec;overflow-wrap:anywhere}
+.next-card span{font-size:11px;color:#b5d5ce}.next-card strong{font-size:clamp(14px,2.2vw,23px);line-height:1.3;margin-top:6px}.next-card small{font-size:11px;color:#c8dcd8;margin-top:5px}
+.feedback{height:26px;padding-top:4px;color:#dff580;font-weight:850;text-align:center;font-size:13px}.feedback.err{color:#ffb3a8}
+.capture{width:100%;background:#0d3039;border:1px solid #ffffff33;border-radius:9px;padding:9px 12px;color:#fff;font-family:Consolas,monospace;text-align:center;caret-color:#bafb9f;font-size:14px}
+.capture:focus{outline:2px solid #b8e2bb;outline-offset:1px}
+.key-tip{text-align:center;font-size:11px;color:#c9e0dd;margin-top:8px}
+.keycap{font-family:monospace;display:inline-block;background:#fff;color:#164352;border-radius:4px;padding:1px 5px}
+.footer-game{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:12px;flex-wrap:wrap;margin-top:11px}
+.overlay{position:fixed;inset:0;background:#0d303bc9;display:grid;place-items:center;z-index:50;padding:18px}
+.dialog{background:white;border-radius:20px;padding:27px;max-width:410px;width:100%;text-align:center;box-shadow:0 30px 70px #0003}
+.dialog p{font-size:14px;color:var(--muted);margin:9px 0 20px}
+.dialog-actions{display:grid;gap:9px}
+.result-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.result-title{background:#123c47;color:#fff;border-radius:20px;padding:24px 24px 27px}
+.score-name{font-size:13px;color:#bce2d8;font-weight:800}
+.bigscore{font-size:clamp(48px,7vw,78px);line-height:1.2;color:var(--lime);font-weight:950;font-variant-numeric:tabular-nums}
+.bigscore small{font-size:17px;color:#e7f4e8}
+.result-message{color:#d2e8e2;font-size:14px;margin-bottom:15px}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.metric{background:#1d4c58;border-radius:11px;padding:11px 13px}
+.metric span{display:block;font-size:12px;color:#c5dfd9}.metric b{font-size:24px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.actions button{flex:1;min-width:105px}
+.review{max-height:500px;overflow-y:auto;padding-right:4px;margin-top:13px}
+.review-item{padding:11px 0;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.review-item strong{display:block;font-size:15px}.review-item small{font-size:12px;color:var(--muted);display:block;margin-top:3px}.review-item .pill{white-space:nowrap;margin-top:3px}
+.review-item .danger{background:#fee8e5;color:#a63f39}.review-item .ok{background:#e4f2dd;color:#356f49}
+.empty{font-size:14px;color:var(--muted);padding:16px 0}
+.review-toggle{display:flex;gap:6px;margin-top:12px}.review-toggle .choice{min-height:35px;padding:6px 12px;font-size:12px}
+.statusline{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:720px){.shell{padding:0 13px}.head-note{display:none}main{padding:20px 0 35px}.hero{align-items:start;flex-direction:column;gap:6px;margin-bottom:16px}.setup-grid,.result-grid{grid-template-columns:1fr}.panel{padding:18px}.preview{padding:16px}.hud{gap:6px}.stat{padding:8px 7px}.stat label{font-size:10px}.stat strong{font-size:21px}.board{padding:12px}.road{gap:7px}.active-card{padding:12px 10px;min-height:240px}.upcoming{flex-basis:26%}.next-card{padding:8px}.next-card strong{font-size:14px}.roman{font-size:23px}.word{font-size:29px}}
+@media(max-width:430px){.opts{gap:5px}.choice{font-size:12px}.choice small{font-size:10px}.upcoming{display:none}.active-card{min-height:230px}.example-word{font-size:27px}.head{gap:8px}.brand{font-size:16px}.hud{grid-template-columns:repeat(4,1fr)}.stat strong{font-size:18px}.stat strong small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+:root{--ink:#352821;--muted:#79675c;--bg:#f7f1e5;--panel:#fffefa;--teal:#a84c39;--teal2:#8d392e;--lime:#f4cb77;--line:#e4d8c9;--mint:#e7eee0;--shadow:0 13px 35px #60402012}
+body{background:radial-gradient(ellipse at 15% 0%,#fff9ed 0%,#f7f1e5 65%)}
+header{background:#fffaf0;border-bottom:3px solid #ad5341;padding:12px 0}
+.logo{height:38px;width:44px;background:#2d3430;border-radius:11px;position:relative;overflow:hidden}
+.logo-rice{width:28px;height:19px;background:#fff8e9;position:relative;border-radius:9px;box-shadow:0 3px #e0d3b7}
+.logo-rice:before{content:"";background:repeating-linear-gradient(147deg,#d96b4e 0 8px,#ffc0a1 9px 11px,#d96b4e 12px 21px);width:32px;height:12px;border-radius:10px 10px 5px 5px;position:absolute;left:-2px;top:-2px;transform:rotate(-8deg)}
+.hero{margin-bottom:17px}.hero h1{font-size:clamp(28px,4vw,42px)}.panel{background:#fffefa}
+.opts.two{grid-template-columns:1fr 1fr}
+.option-group{margin-bottom:13px}.label{margin-bottom:6px}.choice{padding:8px 5px;min-height:41px;background:#f8f2e8}.choice[aria-pressed=true]{box-shadow:0 3px 0 #673022}.choice small{font-size:10px}
+select{background:#fbf7ef}.switchrow{margin:5px 0 15px}.primary{box-shadow:0 4px 0 #c29b51;color:#3e2e22}.primary:hover{background:#ffe4a4}.secondary:hover{background:#f8f2e8}
+.preview,.board,.result-title{background:#303b36;color:#fff9ef}.preview::before{display:none}.preview-top span,.board-head,.key-tip{color:#f1ddb8}
+.example-card,.active-card{border-top-color:#cc7359;background:#fffefa}.pill{background:#efe4d3;color:#794c38}.example-roman b,.roman .typed{color:#8a3f31}.example-roman b{background:#f6ebcb}.roman .nextchar{background:#ffe2a8;border-bottom-color:#ac5d3b}.sample-progress i{background:#c66b48}
+.how-line{color:#f5e5cf}.how-icon{color:#f6cf87}.count{background:#eadbc9;padding:7px 12px;border-radius:99px}
+.hud{grid-template-columns:1.05fr 1.2fr 1fr .9fr}.stat.timer{background:#f9e9c8;border-color:#e7c783}.timebar{background:#e4ccb3}.timebar div{background:#a45c39}.stat.urgent{background:#ffe1d9}
+.stat.plates-stat{background:#fff2df;border-color:#edd2a5;position:relative}.stat.plates-stat strong{color:#9d3c2d}.mini-stack{position:absolute;right:12px;bottom:10px;display:flex;flex-direction:column-reverse;width:32px;align-items:center}.mini-stack i{display:block;height:6px;width:32px;border-radius:50%;border:2px solid #bd674c;background:#fff9e9;box-shadow:0px 1px #613c2d;margin-top:-1px}
+.board{padding-top:12px}.signal-dot{background:#a9d5a7;box-shadow:0 0 0 3px #a9d5a729}.chain-badge{color:#ffda96}
+.preview-belt,.conveyor{position:relative;border-radius:11px;overflow:hidden;background:#a8a29b;border:4px solid #b17b4f;box-shadow:inset 0 3px 0 #534139,0 4px 0 #191e1c45}
+.preview-belt{height:116px;background:repeating-linear-gradient(90deg,#796f64 0 3px,#bfb6a6 4px 34px,#979184 35px 38px);margin:0 0 0}
+.preview-plate{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.conveyor{height:117px;margin-bottom:12px;}
+.belt-rollers{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#706b65 0 3px,#c1b9ac 4px 37px,#9d968b 38px 41px);opacity:.95}
+.belt-rollers:after{content:"";position:absolute;inset:7px 0;border-top:3px solid #f0e4cb88;border-bottom:3px solid #f0e4cb88;background:linear-gradient(180deg,#fffae820,transparent 35%,#00000013)}
+.lane-marker{position:absolute;z-index:2;background:#383d38db;color:#fff6e3;font-weight:850;font-size:10px;line-height:1.2;padding:4px 6px;border-radius:4px;top:4px}.lane-marker.entry{left:5px}.lane-marker.exit{right:5px;background:#853f31e0}
+.moving-plate{position:absolute;z-index:1;left:-4%;top:50%;transform:translate(-50%,-50%);will-change:left}
+.dish{height:83px;width:124px;background:radial-gradient(ellipse at 50% 43%,#fffaf0 0 55%,#e5d6bf 56% 58%,#ba5540 59% 67%,#f6eee0 68% 74%,#cebbaa 75% 100%);border:2px solid #e9d7ba;border-radius:50%;box-shadow:0 7px 0 -1px #64524885,0 9px 14px #35291b66;position:relative;transform:rotate(-5deg)}
+.dish .rice{position:absolute;left:24px;top:23px;width:76px;height:40px;border-radius:48% 42% 45% 45%;background:radial-gradient(ellipse at 20% 45%,#fffaf1 0 14%,#e6daca 15% 19%,transparent 20%),radial-gradient(ellipse at 70% 80%,#fffef5 0 12%,#d6c8b0 15% 18%,transparent 20%),radial-gradient(ellipse at 55% 25%,#fffaf0 0 12%,#e2d6c6 16% 19%,transparent 20%),#fff7e4;box-shadow:0 4px 1px #c4b395,0 7px 6px #43302130}
+.dish .topping{position:absolute;left:17px;top:14px;width:88px;height:33px;border-radius:18px 14px 8px 8px;transform:rotate(-7deg);background:linear-gradient(150deg,#e36360,#b32245 70%);box-shadow:0 4px 0 #82283b,inset 0 2px #ff9e9488}
+.dish.tuna .topping{background:repeating-linear-gradient(150deg,#c5485b 0px,#dc6570 13px,#c5485b 17px,#bb314d 27px);box-shadow:0 4px #9b2946}
+.dish.salmon .topping{background:repeating-linear-gradient(149deg,#f08d60 0 10px,#ffebdb 11px 14px,#f08d60 15px 25px);box-shadow:0 4px #cf6142}
+.dish.egg .topping{background:linear-gradient(160deg,#ffe29a,#f0b637 70%);box-shadow:0 4px #ba8a24}.dish.egg .topping:after{content:"";position:absolute;width:16px;top:-1px;bottom:-5px;left:35px;background:linear-gradient(90deg,#203f34,#335844,#182f2a);border-radius:2px}
+.dish.shrimp .topping{background:repeating-linear-gradient(105deg,#f49b83 0 9px,#fff7ed 11px 18px,#f49b83 20px 26px);border-radius:60% 35% 10% 15%;transform:rotate(-12deg);box-shadow:0 3px #d56250}.dish.shrimp .topping:after{content:"";position:absolute;right:-10px;bottom:-2px;width:22px;height:20px;clip-path:polygon(0 35%,100% 0,75% 55%,100% 100%,0 70%);background:#e2765c}
+.dish.roll .rice,.dish.roe .rice{left:41px;top:12px;width:46px;height:51px;background:linear-gradient(90deg,#1d332a,#355345 55%,#162e27);border-radius:40%;box-shadow:0 4px #182c23}
+.dish.roll .topping,.dish.roe .topping{left:41px;top:9px;width:46px;height:36px;border-radius:50%;transform:none;box-shadow:0 1px 0 #142b25;border:4px solid #244435;background:radial-gradient(ellipse,#79a753 0 24%,#e6cf8f 26% 35%,#fff5dc 38% 100%)}
+.dish.roe .topping{background:radial-gradient(circle at 25% 30%,#ffd79a 0 8%,#e99237 9% 17%,transparent 18%),radial-gradient(circle at 75% 24%,#ffd59a 0 8%,#dc822e 9% 20%,transparent 21%),radial-gradient(circle at 50% 60%,#ffdb9b 0 9%,#ea852a 10% 24%,transparent 25%),#a84922}
+.dish.salmon{border-color:#e7cfa3;background:radial-gradient(ellipse at center,#fff9ea 0 57%,#c89b4a 58% 67%,#fff5e5 68% 74%,#d4ba92 75%)}.dish.egg{background:radial-gradient(ellipse at center,#fff9ea 0 57%,#438a86 58% 67%,#fff5e5 68% 74%,#bdc9c2 75%)}
+.active-card{min-height:210px;padding:12px 17px 14px}.word{margin:7px 0 3px}.roman{margin:10px 0 8px;min-height:36px}.hint{min-height:1.5em}
+.active-card.quiz .word{font-size:clamp(20px,2.8vw,30px);line-height:1.45;text-align:left;max-width:100%;font-weight:850}.active-card.quiz .reading{font-size:13px;color:var(--muted);text-align:left;width:100%}.active-card.quiz .roman,.active-card.quiz .hint{display:none}.active-card.quiz{min-height:210px;align-items:flex-start;justify-content:center}
+.sample-quiz{font-size:clamp(17px,2vw,21px);line-height:1.6;text-align:left}
+.upcoming .next-card{background:#46504a;border-color:#ffffff18}.next-card span,.next-card small{color:#eadbc5}.capture{background:#222d28;border-color:#a8ab91;color:#fff7e7}
+.answer-row{display:flex;gap:7px;align-items:stretch}.answer-row .capture{flex:1;min-width:0}.answer-row button{min-height:40px;padding:8px 13px;white-space:nowrap}.feedback{height:auto;min-height:26px;line-height:1.5;color:#f6d89d}.feedback.err{color:#ffb7a0}.result-title .bigscore{color:#ffd991}.metric{background:#455049}.metric span,.score-name,.result-message{color:#efdbc5}
+.result-plates{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 12px}.result-plates i{display:block;width:34px;height:13px;border-radius:50%;border:3px solid #d37c60;background:#fff4df;box-shadow:0 2px #6e4934}.result-plates i:nth-child(3n){border-color:#d9b468}.result-plates i:nth-child(3n+1){border-color:#6aa59d}
+@media(max-width:720px){.conveyor{height:103px}.dish{transform:rotate(-5deg) scale(.86)}.active-card{min-height:190px}.active-card.quiz{min-height:190px}.mini-stack{display:none}.board{padding:11px}.preview-belt{height:108px}.answer-row button{padding:7px 9px;font-size:12px}.stat label{font-size:10px}.stat{padding:8px 6px}.hud{gap:5px}.hero{margin-bottom:13px}}
+@media(max-width:430px){.opts.two .choice{white-space:normal}.word{font-size:26px}.roman{font-size:21px}.preview-top span{font-size:11px}.active-card.quiz .word{font-size:20px}}
+
+</style>
+</head>
+<body>
+<header><div class="shell head"><div class="brand"><div class="logo" aria-hidden="true"><span class="logo-rice"></span></div>社会科すしレーン</div><span class="head-note">中学校社会 · 地理 / 歴史 / 公民</span></div></header>
+<main class="shell">
+<section id="setup">
+<div class="hero"><div><h1>打って、答えて、<br>お皿を集めよう。</h1><p class="desc">お寿司が流れ切る前に用語を入力。正解するたびに1皿獲得！</p></div><span class="count" id="totalCount"></span></div>
+<div class="setup-grid">
+<div class="panel">
+<div class="option-group"><span class="label">ゲームモード</span><div class="opts two" id="modes"><button class="choice" data-value="typing" aria-pressed="true">用語タイピング<small>見本を見ながら入力</small></button><button class="choice" data-value="quiz" aria-pressed="false">クイズ × タイピング<small>知識も必要な高難易度</small></button></div></div><div class="option-group"><span class="label">出題分野</span><div class="opts" id="subjects"><button class="choice" data-value="all" aria-pressed="true">総合</button><button class="choice" data-value="地理" aria-pressed="false">地理</button><button class="choice" data-value="歴史" aria-pressed="false">歴史</button><button class="choice" data-value="公民" aria-pressed="false">公民</button></div></div>
+<div class="option-group"><label class="label" for="topic">出題範囲</label><select id="topic"></select></div>
+<div class="option-group"><span class="label">制限時間</span><div class="opts three" id="durations"><button class="choice" data-value="30" aria-pressed="false">30秒<small>お試し</small></button><button class="choice" data-value="60" aria-pressed="true">60秒<small>標準</small></button><button class="choice" data-value="120" aria-pressed="false">120秒<small>じっくり</small></button></div></div>
+<div class="option-group"><span class="label">レーンの速さ</span><div class="opts three" id="levels"><button class="choice" data-value="easy" aria-pressed="false">練習<small>用語ごとの制限なし</small></button><button class="choice" data-value="normal" aria-pressed="true">標準<small>ふつうの速さ</small></button><button class="choice" data-value="hard" aria-pressed="false">挑戦<small>速いレーン</small></button></div></div>
+<div class="switchrow"><label><input id="showHint" type="checkbox" checked>用語の説明を表示</label><label><input id="sound" type="checkbox">効果音</label></div>
+<button class="primary full" id="start">営業開始 <span aria-hidden="true">▶</span></button>
+<p class="bestline" id="bestLine"></p>
+</div>
+<div class="preview">
+<div class="preview-top"><strong>遊び方</strong><span id="previewMode">用語タイピング</span></div><div class="preview-belt"><div class="preview-plate"><div class="dish salmon" aria-hidden="true"><i class="rice"></i><i class="topping"></i></div></div></div>
+<div class="example-card">
+<div class="pill" id="sampleTag">地理</div><div class="example-word" id="sampleWord">輪作</div><div class="example-reading" id="sampleReading">りんさく</div><div class="example-roman" id="sampleRoman"><b>rin</b>saku</div><div class="sample-progress"><i></i></div><div class="example-hint" id="sampleHint">同じ畑で年ごとに異なる作物を栽培する方法。</div>
+</div>
+<div class="how"><div class="how-line"><span class="how-icon">1</span><span id="how1">表示された用語をローマ字で入力</span></div><div class="how-line"><span class="how-icon">2</span>正解1つで1皿。連続正解でコンボ</div><div class="how-line"><span class="how-icon">3</span>右端までに入力できなければ見逃し。最後に復習</div></div>
+</div>
+</div></section>
+<section id="game" class="hidden">
+<div class="game-top"><div><div class="game-mode" id="gameMode"></div><div class="tiny" id="gameRange"></div></div><div class="game-buttons"><button class="secondary" id="pause">一時停止</button><button class="secondary" id="quit">終了</button></div></div>
+<div class="hud">
+<div class="stat timer" id="timeStat"><label>残り時間</label><strong><span id="left">60</span><small> 秒</small></strong><div class="timebar"><div id="timebar"></div></div></div>
+<div class="stat plates-stat"><label>獲得したお皿</label><strong><span id="score">0</span><small> 皿</small></strong><div class="mini-stack" id="miniStack" aria-hidden="true"></div></div>
+<div class="stat"><label>逃したお皿</label><strong><span id="cleared">0</span><small> 皿</small></strong></div>
+<div class="stat"><label id="accuracyLabel">正確率</label><strong><span id="accuracy">—</span><small>%</small></strong></div>
+</div>
+<div class="board">
+<div class="board-head"><div class="signal"><i class="signal-dot"></i><span id="boardMode">タイピング中</span></div><span class="chain-badge" id="combo">コンボ 0</span></div>
+<div class="conveyor" id="conveyor" aria-label="お寿司が左から右へ移動するレーン"><div class="belt-rollers" id="beltRollers"></div><div class="lane-marker entry">入</div><div class="lane-marker exit">出口</div><div id="movingPlate" class="moving-plate"><div id="sushiDish" class="dish tuna" aria-hidden="true"><i class="rice"></i><i class="topping"></i></div></div></div><div class="road">
+<div class="active-card" id="activeCard">
+<div class="active-top"><span class="pill" id="termTag"></span><span class="termtime" id="termTime"></span></div>
+<div class="word" id="word"></div><div class="reading" id="reading"></div>
+<div class="roman" id="roman" aria-live="off"></div>
+<div class="hint" id="hint"></div>
+<div class="wordbar" id="wordbarWrap"><div id="wordbar"></div></div>
+</div>
+<div class="upcoming" id="upcoming"><div class="next-card"><span>次のお皿</span><strong id="nextWord"></strong><small id="nextRead"></small></div><div class="next-card"><span>その次</span><strong id="nextWord2"></strong><small id="nextRead2"></small></div></div>
+</div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="answer-row"><input class="capture" id="capture" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="ここに半角英数で入力" aria-label="タイピング入力欄"><button class="primary hidden" id="submitAnswer">回答</button><button class="secondary hidden" id="passAnswer">パス</button></div>
+<div class="key-tip" id="keyTip">例：し = shi / si　・　ち = chi / ti　・　つ = tsu / tu</div>
+</div>
+<div class="footer-game"><span><span class="keycap">Esc</span> 一時停止　　<span id="enterTip"><span class="keycap">Enter</span> パス</span></span><span id="speed"></span></div>
+</section>
+<section id="results" class="hidden">
+<div class="hero"><div><h1>ごちそうさま！</h1><p class="desc" id="resultDesc"></p></div></div>
+<div class="result-grid"><div>
+<div class="result-title"><div class="score-name">食べたお皿</div><div class="bigscore"><span id="finalScore">0</span><small> 皿</small></div><div class="result-plates" id="resultPlates" aria-hidden="true"></div><div class="result-message" id="resultMessage"></div><div class="metrics">
+<div class="metric"><span>逃したお皿</span><b id="finalCleared"></b></div><div class="metric"><span id="finalAccLabel">正確率</span><b id="finalAccuracy"></b></div><div class="metric"><span id="finalSpeedLabel">正しいキー入力 / 分</span><b id="finalSpeed"></b></div><div class="metric"><span>最高コンボ</span><b id="finalCombo"></b></div><div class="metric"><span id="finalMistakesLabel">入力ミス</span><b id="finalMistakes"></b></div><div class="metric"><span>時間切れ・パス</span><b id="finalSkipped"></b></div>
+</div></div>
+<div class="actions"><button class="primary" id="retry">同じ設定で再挑戦</button><button class="secondary" id="home">設定に戻る</button></div><div class="statusline" id="recordNote"></div>
+</div><div class="panel"><h2>復習ノート</h2><p class="desc">間違えた用語と意味を確認しよう。</p><div class="review-toggle"><button id="reviewMiss" class="choice" aria-pressed="true">要復習</button><button id="reviewAll" class="choice" aria-pressed="false">出題履歴</button></div><div class="review" id="review"></div><button class="secondary full" id="reviewPlay" style="margin-top:12px">要復習の用語で練習</button></div></div>
+</section>
+</main>
+<div class="overlay hidden" id="overlay"><div class="dialog"><h2 id="dialogTitle">一時停止中</h2><p id="dialogText">準備ができたら再開しましょう。</p><div class="dialog-actions"><button class="primary" id="resume">再開する</button><button class="secondary" id="finish">結果を見る</button><button class="secondary" id="abandon">設定に戻る</button></div></div></div>
+<script>
+'use strict';
+const raw = `
+地理|世界の自然・文化
+赤道|せきどう|地球を北半球と南半球に分ける緯度0度の線。
+本初子午線|ほんしょしごせん|経度0度の基準となる経線。
+緯度|いど|赤道を基準に南北の位置を表す角度。
+経度|けいど|本初子午線を基準に東西の位置を表す角度。
+時差|じさ|経度の違いなどによる地域間の標準時の差。
+熱帯|ねったい|一年を通して気温が高い気候帯。
+乾燥帯|かんそうたい|降水量が少なく、樹木が育ちにくい気候帯。
+温帯|おんたい|比較的温暖で、季節の変化が見られる気候帯。
+冷帯|れいたい|夏と冬の気温差が大きく、冬の寒さが厳しい気候帯。
+寒帯|かんたい|最も暖かい月でも平均気温が10度未満の気候帯。
+季節風|きせつふう|季節によって風向きが大きく変わる風。
+偏西風|へんせいふう|中緯度で西から東へ吹く風。
+サバナ|さばな|熱帯の雨季・乾季がある地域などに広がる草原。
+熱帯雨林|ねったいうりん|高温多雨の地域に広がる常緑の森林。
+遊牧|ゆうぼく|家畜とともに水や草を求めて移動する生活・産業。
+イスラム教|いすらむきょう|ムハンマドが広め、クルアーンを聖典とする宗教。
+ヒンドゥー教|ひんどぅーきょう|インドを中心に信仰される多神教的な宗教。
+地理|世界の諸地域
+プランテーション|ぷらんてーしょん|熱帯などで輸出用作物を大規模に栽培する農園。
+モノカルチャー経済|ものかるちゃーけいざい|少数の農産物や鉱産資源などの輸出に依存する経済。
+フェアトレード|ふぇあとれーど|生産者の生活改善などを目指す公正な貿易。
+アセアン|あせあん|東南アジア諸国連合のこと。
+経済特区|けいざいとっく|外国企業などの進出を促す特別な制度を持つ地域。
+シリコンバレー|しりこんばれー|アメリカ西部の情報通信関連産業が集積する地域。
+企業的農業|きぎょうてきのうぎょう|大規模に機械などを活用し、利益を追求する農業。
+適地適作|てきちてきさく|自然条件や社会条件に合った作物を栽培すること。
+酪農|らくのう|乳牛などを飼育し、乳や乳製品を生産する農業。
+混合農業|こんごうのうぎょう|作物の栽培と家畜の飼育を組み合わせる農業。
+地中海式農業|ちちゅうかいしきのうぎょう|地中海性気候でオリーブなどを栽培する農業。
+移民|いみん|他の国や地域へ移り住む人々。
+多文化社会|たぶんかしゃかい|さまざまな文化的背景を持つ人々が暮らす社会。
+サヘル|さへる|サハラ砂漠の南側に広がる半乾燥地域。
+パンパ|ぱんぱ|アルゼンチンなどに広がる草原。
+アンデス山脈|あんですさんみゃく|南アメリカ大陸の西部を南北に連なる山脈。
+アマゾン川|あまぞんがわ|南アメリカを流れる大河。
+地理|日本の自然・人口
+環太平洋造山帯|かんたいへいようぞうざんたい|太平洋の周囲に広がる地震・火山活動の活発な地域。
+扇状地|せんじょうち|川が山地から平地へ出る所にできる扇形の地形。
+三角州|さんかくす|川の河口に土砂が堆積してできる低平な地形。
+リアス海岸|りあすかいがん|谷に海水が入り込み、入り江が複雑に入り組む海岸。
+海岸段丘|かいがんだんきゅう|海岸付近に見られる階段状の地形。
+日本海流|にほんかいりゅう|日本の太平洋側を南から北へ流れる代表的な暖流。
+千島海流|ちしまかいりゅう|北海道東方などを北から南へ流れる代表的な寒流。
+梅雨|つゆ|初夏に雨の日が多くなる現象。
+やませ|やませ|東北などの太平洋側に夏に吹く冷たく湿った風。
+台風|たいふう|北西太平洋などで発達した一定以上の強さの熱帯低気圧。
+ハザードマップ|はざーどまっぷ|災害が起こる危険性や避難場所などを示した地図。
+過疎|かそ|人口減少により地域社会の維持が難しくなる状態。
+過密|かみつ|人口や機能が特定地域に過度に集中する状態。
+少子高齢化|しょうしこうれいか|子どもの割合が低下し、高齢者の割合が増える現象。
+政令指定都市|せいれいしていとし|政令で指定され、都道府県の事務の一部も担う都市。
+昼間人口|ちゅうかんじんこう|通勤・通学による移動を考慮した日中の人口。
+地理|日本の諸地域・産業
+屯田兵|とんでんへい|明治時代に北海道の開拓と警備に従事した兵士。
+輪作|りんさく|同じ畑で年ごとなどに異なる作物を栽培する方法。
+客土|きゃくど|別の場所の土を運び入れて土壌を改良する方法。
+泥炭地|でいたんち|植物などが十分に分解されずに堆積した土地。
+庄内平野|しょうないへいや|山形県の最上川下流に広がる稲作の盛んな平野。
+白神山地|しらかみさんち|青森県・秋田県にまたがり、ブナの原生林で知られる山地。
+促成栽培|そくせいさいばい|温暖な気候や施設を利用して通常より早く出荷する栽培。
+抑制栽培|よくせいさいばい|冷涼な気候などを利用して通常より遅く出荷する栽培。
+近郊農業|きんこうのうぎょう|大都市の近くで都市向けの野菜などを生産する農業。
+高冷地農業|こうれいちのうぎょう|標高が高く夏も涼しい土地で行う農業。
+遠洋漁業|えんようぎょぎょう|遠く離れた海域に出かけて行う漁業。
+養殖漁業|ようしょくぎょぎょう|魚介類や海藻などを育てて収穫する漁業。
+栽培漁業|さいばいぎょぎょう|稚魚などを育てて放流し、成長してから漁獲する漁業。
+工業地帯|こうぎょうちたい|工業が大規模に集積している地域。
+京浜工業地帯|けいひんこうぎょうちたい|東京・神奈川などを中心とする工業地帯。
+中京工業地帯|ちゅうきょうこうぎょうちたい|愛知県を中心とし、自動車工業などが盛んな工業地帯。
+阪神工業地帯|はんしんこうぎょうちたい|大阪・神戸を中心とする工業地帯。
+地場産業|じばさんぎょう|地域の特色や伝統を生かして営まれる産業。
+伝統的工芸品|でんとうてきこうげいひん|伝統的な技法などで作られる工芸品。
+太平洋ベルト|たいへいようべると|関東地方から北部九州にかけて工業が連なる地域。
+歴史|古代
+縄文時代|じょうもんじだい|縄文土器が使われ、狩りや採集などが営まれた時代。
+弥生時代|やよいじだい|稲作や金属器の利用が広まった時代。
+古墳|こふん|古代の有力者などのために築かれた墓。
+埴輪|はにわ|古墳の周囲や上などに置かれた素焼きの焼き物。
+卑弥呼|ひみこ|中国の史書に登場する邪馬台国の女王。
+聖徳太子|しょうとくたいし|推古天皇のもとで政治を行った皇族。
+冠位十二階|かんいじゅうにかい|能力や功績に応じて官人の位を定めた制度。
+十七条の憲法|じゅうしちじょうのけんぽう|役人の心構えなどを示したとされるきまり。
+遣隋使|けんずいし|日本から隋へ派遣された使節。
+大化の改新|たいかのかいしん|645年の政変に続く中央集権化を目指した政治改革。
+律令|りつりょう|刑法にあたる律と行政法にあたる令などの法体系。
+班田収授法|はんでんしゅうじゅほう|人々に口分田を与え、死後に国へ返させる制度。
+墾田永年私財法|こんでんえいねんしざいほう|新たに開墾した土地の永久私有を認めた法令。
+平城京|へいじょうきょう|710年に都が置かれた奈良の都。
+平安京|へいあんきょう|794年に都が置かれた京都の都。
+摂関政治|せっかんせいじ|摂政・関白となった藤原氏が中心となる政治。
+国風文化|こくふうぶんか|平安時代に発達した日本の風土や生活に合う文化。
+院政|いんせい|上皇などが院から政治を行う仕組み。
+歴史|中世
+源頼朝|みなもとのよりとも|鎌倉を拠点に武家政権を築いた人物。
+御家人|ごけにん|鎌倉幕府の将軍に従った武士。
+御恩と奉公|ごおんとほうこう|将軍の恩に対して御家人が軍役などで応える関係。
+守護|しゅご|鎌倉幕府が各国に置いた軍事・警察の役職。
+地頭|じとう|荘園や公領で年貢の取り立てなどを行った役職。
+御成敗式目|ごせいばいしきもく|1232年に北条泰時が制定した武家の法。
+承久の乱|じょうきゅうのらん|1221年に後鳥羽上皇側と鎌倉幕府が戦った事件。
+元寇|げんこう|13世紀後半に元などが日本へ侵攻した出来事。
+浄土宗|じょうどしゅう|法然が広め、念仏による救いを説いた宗派。
+浄土真宗|じょうどしんしゅう|親鸞の教えをもとに発展した仏教の宗派。
+日蓮宗|にちれんしゅう|日蓮が法華経の教えを重視して広めた宗派。
+禅宗|ぜんしゅう|座禅などによる修行を重視する仏教の宗派。
+建武の新政|けんむのしんせい|鎌倉幕府滅亡後に後醍醐天皇が始めた政治。
+足利尊氏|あしかがたかうじ|室町幕府を開いた人物。
+勘合貿易|かんごうぼうえき|正式な貿易船を区別する札を使った日明貿易。
+応仁の乱|おうにんのらん|1467年に始まった室町時代の大規模な内乱。
+戦国大名|せんごくだいみょう|戦国時代に領国を支配した武将。
+分国法|ぶんこくほう|戦国大名が領国支配のために定めた法。
+歴史|近世
+楽市楽座|らくいちらくざ|市場の規制や座の特権などを廃止・緩和した政策。
+太閤検地|たいこうけんち|豊臣秀吉が全国的に実施した土地調査。
+刀狩|かたながり|豊臣秀吉が百姓などから武器を取り上げた政策。
+兵農分離|へいのうぶんり|武士と百姓の身分・生活の区分が進んだこと。
+関ヶ原の戦い|せきがはらのたたかい|1600年に徳川家康側が勝利した戦い。
+江戸幕府|えどばくふ|1603年に徳川家康が開いた武家政権。
+幕藩体制|ばくはんたいせい|幕府と藩による全国支配の仕組み。
+武家諸法度|ぶけしょはっと|江戸幕府が大名を統制するために定めた法令。
+参勤交代|さんきんこうたい|大名を定期的に江戸と領地に往復させた制度。
+鎖国|さこく|江戸幕府が外交・貿易を厳しく管理した体制を指す呼称。
+踏絵|ふみえ|キリスト教徒を見つけるために踏ませた絵や像。
+享保の改革|きょうほうのかいかく|徳川吉宗が行った幕府財政などの改革。
+上米の制|あげまいのせい|大名に米を献上させ、江戸滞在期間を短縮した制度。
+目安箱|めやすばこ|庶民などの意見を政治に取り入れるため設けた箱。
+公事方御定書|くじかたおさだめがき|江戸幕府が裁判の基準としてまとめた法令集。
+田沼意次|たぬまおきつぐ|株仲間の奨励など商業重視の政策を進めた老中。
+寛政の改革|かんせいのかいかく|松平定信が進めた倹約や農村復興などの改革。
+天保の改革|てんぽうのかいかく|水野忠邦が進めた幕政の改革。
+蘭学|らんがく|オランダ語を通じて西洋の知識を学んだ学問。
+国学|こくがく|古典研究を通じて日本古来の文化や思想を探究した学問。
+歴史|近現代
+日米和親条約|にちべいわしんじょうやく|1854年に日本とアメリカの間で結ばれた条約。
+日米修好通商条約|にちべいしゅうこうつうしょうじょうやく|1858年に日本とアメリカの間で結ばれた通商条約。
+大政奉還|たいせいほうかん|徳川慶喜が政権を朝廷に返上した出来事。
+明治維新|めいじいしん|幕末から明治初期にかけて進められた政治・社会の変革。
+廃藩置県|はいはんちけん|藩を廃止して府県を置いた改革。
+地租改正|ちそかいせい|地価を基準に、土地所有者が現金で納税する制度への改革。
+徴兵令|ちょうへいれい|明治政府が国民に兵役の義務を課した法令。
+殖産興業|しょくさんこうぎょう|明治政府が近代産業の発展を進めた政策。
+文明開化|ぶんめいかいか|明治時代に西洋の文化や生活様式が広まった風潮。
+自由民権運動|じゆうみんけんうんどう|国会開設や国民の権利の拡大を求めた運動。
+大日本帝国憲法|だいにほんていこくけんぽう|1889年に発布された明治時代の憲法。
+日清戦争|にっしんせんそう|1894年に始まった日本と清の戦争。
+下関条約|しものせきじょうやく|日清戦争後に日本と清の間で結ばれた条約。
+日露戦争|にちろせんそう|1904年に始まった日本とロシアの戦争。
+ポーツマス条約|ぽーつますじょうやく|日露戦争の講和条約。
+韓国併合|かんこくへいごう|1910年に日本が韓国を植民地支配下に置いたこと。
+普通選挙法|ふつうせんきょほう|1925年に一定年齢以上の男子の納税要件を撤廃した選挙法。
+大正デモクラシー|たいしょうでもくらしー|大正期を中心に民主主義的な思想や運動が広まった風潮。
+世界恐慌|せかいきょうこう|1929年のアメリカの株価暴落をきっかけに広がった経済恐慌。
+満州事変|まんしゅうじへん|1931年から日本の軍が中国東北部へ侵攻した事件。
+国際連盟|こくさいれんめい|第一次世界大戦後に設立された国際平和機構。
+国際連合|こくさいれんごう|第二次世界大戦後に設立された国際機構。
+サンフランシスコ平和条約|さんふらんしすこへいわじょうやく|1951年に調印され、日本が主権を回復することになった条約。
+高度経済成長|こうどけいざいせいちょう|1950年代半ばから1970年代初めに日本経済が急速に成長したこと。
+沖縄返還|おきなわへんかん|1972年に沖縄の施政権が日本へ返還されたこと。
+公民|人権と憲法
+日本国憲法|にほんこくけんぽう|国民主権・基本的人権の尊重・平和主義を基本原理とする憲法。
+国民主権|こくみんしゅけん|政治の最終的な決定権が国民にあるという原理。
+基本的人権|きほんてきじんけん|人が生まれながらに持つ、尊重されるべき権利。
+平和主義|へいわしゅぎ|国際平和を重視する日本国憲法の基本原理。
+立憲主義|りっけんしゅぎ|憲法によって国家権力を制約し、人権を保障する考え方。
+法の下の平等|ほうのもとのびょうどう|不合理な差別を受けず法的に平等に扱われる原則。
+自由権|じゆうけん|国家権力による不当な制限を受けずに自由に行動する権利。
+社会権|しゃかいけん|人間らしい生活を営むため、国家に一定の保障を求める権利。
+参政権|さんせいけん|政治に参加するための権利。
+生存権|せいぞんけん|健康で文化的な最低限度の生活を営む権利。
+教育を受ける権利|きょういくをうけるけんり|能力に応じて等しく学ぶ機会を保障される権利。
+公共の福祉|こうきょうのふくし|人権相互の調整などに関わる考え方。
+知る権利|しるけんり|情報を知ることに関する権利。
+プライバシーの権利|ぷらいばしーのけんり|私生活などに関する情報をみだりに公開されない権利。
+環境権|かんきょうけん|良好な環境の中で生活することを求める権利。
+公民|政治と司法
+民主政治|みんしゅせいじ|国民の意思に基づいて行われる政治。
+間接民主制|かんせつみんしゅせい|選挙で選ばれた代表者を通じて政治を行う制度。
+三権分立|さんけんぶんりつ|立法・行政・司法の権力を分け、相互に抑制する仕組み。
+衆議院|しゅうぎいん|国会を構成する二つの議院の一つ。任期は原則4年。
+参議院|さんぎいん|国会を構成する二つの議院の一つ。任期は6年。
+二院制|にいんせい|議会を二つの議院で構成する制度。
+議院内閣制|ぎいんないかくせい|内閣が議会の信任を基礎として成り立つ仕組み。
+内閣総理大臣|ないかくそうりだいじん|国会の指名に基づき任命される内閣の首長。
+内閣不信任決議|ないかくふしんにんけつぎ|衆議院が内閣を信任しない意思を示す決議。
+違憲審査権|いけんしんさけん|法律などが憲法に適合しているか判断する裁判所の権限。
+最高裁判所|さいこうさいばんしょ|日本の司法権を担う最高の裁判所。
+三審制|さんしんせい|原則として三回まで審理を受けられる裁判の仕組み。
+裁判員制度|さいばんいんせいど|国民が裁判員として一定の刑事裁判に参加する制度。
+比例代表制|ひれいだいひょうせい|政党などの得票に応じて議席を配分する選挙制度。
+小選挙区制|しょうせんきょくせい|一つの選挙区から一人を選出する選挙制度。
+地方自治|ちほうじち|地域の住民の意思に基づいて地域の政治を行うこと。
+直接請求権|ちょくせつせいきゅうけん|住民が条例制定・改廃などを直接請求できる権利。
+条例|じょうれい|地方公共団体が法律の範囲内で定めるきまり。
+公民|経済・国際社会
+市場経済|しじょうけいざい|市場での取引を中心に経済活動が行われる仕組み。
+需要|じゅよう|商品やサービスを買いたいと考える量。
+供給|きょうきゅう|商品やサービスを売りたいと考える量。
+株式会社|かぶしきがいしゃ|株式を発行して資金を集める会社の形態。
+独占|どくせん|一つの企業などが市場を支配する状態。
+独占禁止法|どくせんきんしほう|私的独占などを規制し、公正で自由な競争を促す法律。
+公正取引委員会|こうせいとりひきいいんかい|独占禁止法などを運用する行政機関。
+日本銀行|にほんぎんこう|日本の中央銀行。
+金融政策|きんゆうせいさく|中央銀行が物価安定などを目指して行う政策。
+財政政策|ざいせいせいさく|政府が歳入や歳出を通じて経済などに働きかける政策。
+直接税|ちょくせつぜい|税を納める人と負担する人が原則として一致する税。
+間接税|かんせつぜい|税を納める人と負担する人が原則として異なる税。
+累進課税|るいしんかぜい|所得などの課税対象が大きくなるほど高い税率を適用する仕組み。
+社会保障|しゃかいほしょう|生活上のさまざまなリスクに対応する公的な制度。
+社会保険|しゃかいほけん|保険料などを財源として病気・老齢などに備える制度。
+公的扶助|こうてきふじょ|生活に困窮する人の最低限度の生活を保障する制度。
+労働三権|ろうどうさんけん|団結権・団体交渉権・団体行動権の総称。
+消費者主権|しょうひしゃしゅけん|消費者の選択が生産活動などに影響を与えるという考え方。
+クーリングオフ|くーりんぐおふ|一定の取引で一定期間内に無条件で契約を解除できる制度。
+インフレーション|いんふれーしょん|物価全体が継続的に上昇する現象。
+デフレーション|でふれーしょん|物価全体が継続的に下落する現象。
+為替相場|かわせそうば|異なる通貨を交換する比率。
+円高|えんだか|外国通貨に対する円の価値が上昇すること。
+円安|えんやす|外国通貨に対する円の価値が下落すること。
+安全保障理事会|あんぜんほしょうりじかい|国際平和と安全の維持に主要な責任を持つ国連の機関。
+持続可能な社会|じぞくかのうなしゃかい|将来の世代の利益も考え、環境や社会を維持できる社会。
+国際協力|こくさいきょうりょく|国や国際機関、市民などが国際的課題に協力して取り組むこと。
+地理|世界の自然・文化
+地球儀|ちきゅうぎ|地球を縮小した球体として、その形や位置関係を示したもの。
+世界地図|せかいちず|地球上の世界全体を平面に表した地図。
+日付変更線|ひづけへんこうせん|太平洋上の経度180度付近にある日付を変える境界線。
+標準時|ひょうじゅんじ|ある国や地域で共通して用いる基準となる時刻。
+六大陸|ろくたいりく|ユーラシア・アフリカ・南北アメリカ・オーストラリア・南極の総称。
+三大洋|さんたいよう|太平洋・大西洋・インド洋の総称。
+熱帯雨林気候|ねったいうりんきこう|一年中高温多雨で乾季がはっきりしない気候。
+サバナ気候|さばなきこう|一年中高温だが、はっきりした雨季と乾季がある気候。
+砂漠気候|さばくきこう|降水量が極端に少なく、砂漠が広がる気候。
+ステップ気候|すてっぷきこう|砂漠より降水量が多く、短い草の草原が広がる乾燥気候。
+地中海性気候|ちちゅうかいせいきこう|夏に乾燥し、冬に比較的雨が多い温帯の気候。
+西岸海洋性気候|せいがんかいようせいきこう|大陸西岸で暖流や偏西風の影響を受け、年較差が小さく降水が一年を通じてある気候。
+温暖湿潤気候|おんだんしつじゅんきこう|夏が暑く湿潤で、季節の変化がはっきりしている温帯の気候。
+ツンドラ気候|つんどらきこう|最暖月平均気温が0度以上10度未満で、コケ類などが育つ寒帯の気候。
+氷雪気候|ひょうせつきこう|最暖月平均気温が0度未満の気候。
+永久凍土|えいきゅうとうど|少なくとも2年間続けて凍結している地盤。
+高山気候|こうざんきこう|低緯度でも標高の高さによって気温が低くなる山岳地域の気候。
+年較差|ねんかくさ|一年のうち最も暖かい月と最も寒い月の平均気温の差。
+雨季|うき|一年のうち降水量の多い季節。
+乾季|かんき|一年のうち降水量の少ない季節。
+キリスト教|きりすときょう|イエスの教えをもとに成立し、聖書を聖典とする宗教。
+仏教|ぶっきょう|シャカの教えをもとに成立した宗教。
+地理|世界の諸地域
+華僑|かきょう|中国国外に移住して暮らす中国籍の人々。
+華人|かじん|中国系の祖先を持ち、居住国の国籍を取得した人々。
+オアシス|おあしす|砂漠などで水を得られ、植物が育つ場所。
+大陸棚|たいりくだな|大陸の周囲に広がる比較的浅い海底。
+メコン川|めこんがわ|中国南部から東南アジアを流れ、ベトナムで海に注ぐ大河。
+ガンジス川|がんじすがわ|インド北部などを流れ、ヒンドゥー教で神聖視される大河。
+ヒマラヤ山脈|ひまらやさんみゃく|エベレストなどを含むアジアの高い山脈。
+チベット高原|ちべっとこうげん|ヒマラヤ山脈の北に広がる標高の高い広大な高原。
+ナイル川|ないるがわ|アフリカ北東部を北へ流れ、地中海に注ぐ大河。
+サハラ砂漠|さはらさばく|アフリカ北部に広がる世界最大級の暑い砂漠。
+ギニア湾|ぎにあわん|アフリカ西部の大西洋に面する湾。
+砂漠化|さばくか|乾燥地域などで土地の生産力が低下していく現象。
+鉱産資源|こうさんしげん|地下から採掘される有用な鉱物や石油などの資源。
+石油輸出国機構|せきゆゆしゅつこくきこう|石油輸出国が石油政策の調整などを行う国際機構。
+ヨーロッパ連合|よーろっぱれんごう|ヨーロッパ諸国による政治・経済などの統合組織。
+ユーロ|ゆーろ|ヨーロッパ連合の多くの加盟国で使われる共通通貨。
+ライン川|らいんがわ|ドイツなどを通り北海へ注ぐ、内陸水運で重要な河川。
+アルプス山脈|あるぷすさんみゃく|スイス・オーストリアなどにまたがるヨーロッパの山脈。
+フィヨルド|ふぃよるど|氷河に削られた谷に海水が入り込んでできた細長い入り江。
+北海油田|ほっかいゆでん|イギリスやノルウェー沖などの北海にある石油・天然ガスの産地。
+ウラル山脈|うらるさんみゃく|ヨーロッパとアジアを区分する目安の一つとなるロシアの山脈。
+タイガ|たいが|冷帯などに広がる針葉樹林。
+ツンドラ|つんどら|寒帯で、コケ類や地衣類などがみられる植生。
+プレーリー|ぷれーりー|北アメリカ中央部に広がる草原。
+グレートプレーンズ|ぐれーとぷれーんず|ロッキー山脈東側に広がる大平原。
+ロッキー山脈|ろっきーさんみゃく|北アメリカ大陸の西部を南北に連なる山脈。
+ミシシッピ川|みししっぴがわ|アメリカ中央部を南へ流れ、メキシコ湾に注ぐ大河。
+五大湖|ごだいこ|アメリカとカナダの国境付近にある五つの大きな湖の総称。
+サンベルト|さんべると|アメリカ南部・西部の温暖な地域で先端産業などが発達した帯状の地域。
+穀物メジャー|こくもつめじゃー|世界の穀物の流通などを大規模に取り扱う多国籍企業。
+バイオ燃料|ばいおねんりょう|植物など生物由来の資源を原料とする燃料。
+アマゾン熱帯林|あまぞんねったいりん|南アメリカのアマゾン川流域を中心とする熱帯雨林。
+日系人|にっけいじん|日本から国外へ移住した人やその子孫。
+先住民|せんじゅうみん|ある土地に他の集団の移住・支配以前から暮らしてきた人々。
+アボリジニ|あぼりじに|オーストラリア大陸の先住民族の総称として使われる語。
+マオリ|まおり|ニュージーランドの先住民族。
+グレートバリアリーフ|ぐれーとばりありーふ|オーストラリア北東岸沖の世界最大級のサンゴ礁群。
+地理|日本の自然・人口
+領土|りょうど|国家の主権が及ぶ陸地の範囲。
+領海|りょうかい|沿岸国の主権が及ぶ海域で、原則基線から12海里まで。
+排他的経済水域|はいたてきけいざいすいいき|沿岸国が資源の探査・開発などの主権的権利を持つ、原則200海里までの海域。
+領空|りょうくう|領土と領海の上空で国家の主権が及ぶ空間。
+日本標準時|にほんひょうじゅんじ|東経135度の時刻を基準とする日本の標準時。
+フォッサマグナ|ふぉっさまぐな|本州中央部を南北に横断する大きな地質構造帯。
+日本アルプス|にほんあるぷす|飛騨・木曽・赤石の三つの山脈の総称。
+中央高地|ちゅうおうこうち|中部地方内陸の山地や盆地が多い地域。
+流域|りゅういき|ある河川に雨水などが集まって流れ込む範囲。
+信濃川|しなのがわ|長野県から新潟県を流れる、日本で最も長い川。
+利根川|とねがわ|関東地方を流れる、日本で流域面積が最大の川。
+関東平野|かんとうへいや|関東地方に広がる日本最大の平野。
+濃尾平野|のうびへいや|木曽三川の下流、愛知・岐阜県などに広がる平野。
+沖積平野|ちゅうせきへいや|河川によって運ばれた土砂が堆積して作られた平野。
+盆地|ぼんち|周囲を山地などに囲まれた低地。
+内陸性気候|ないりくせいきこう|海の影響が小さく、気温の日較差や年較差が大きくなりやすい気候。
+フェーン現象|ふぇーんげんしょう|山を越えて下降する風が暖かく乾燥し、風下で気温が上昇する現象。
+梅雨前線|ばいうぜんせん|初夏の日本付近に停滞して長雨をもたらす前線。
+豪雪地帯|ごうせつちたい|冬に積雪が特に多く、生活などに大きな影響がある地域。
+活断層|かつだんそう|過去に繰り返し活動し、今後も活動する可能性がある断層。
+津波|つなみ|海底の地震などによって発生する長い周期の波。
+液状化|えきじょうか|地震の揺れにより水を多く含んだ砂地盤が液体のようになる現象。
+人口密度|じんこうみつど|単位面積当たりの人口。
+人口ピラミッド|じんこうぴらみっど|男女別・年齢別の人口構成を示すグラフ。
+自然増減|しぜんぞうげん|出生数と死亡数の差による人口の増減。
+社会増減|しゃかいぞうげん|転入と転出の差による人口の増減。
+ドーナツ化現象|どーなつかげんしょう|都心部の人口が減少し、郊外で人口が増加する現象。
+都心回帰|としんかいき|郊外などから都心部への人口移動が進む現象。
+限界集落|げんかいしゅうらく|高齢化が著しく、共同生活の維持が困難になりつつある集落を指す語。
+過疎地域|かそちいき|人口減少などにより地域社会の維持が難しくなっている地域。
+地理|日本の諸地域・産業
+石狩平野|いしかりへいや|北海道の石狩川流域に広がり稲作などが盛んな平野。
+十勝平野|とかちへいや|北海道東部にあり、畑作が盛んな平野。
+根釧台地|こんせんだいち|北海道東部の根室・釧路地方に広がり、酪農が盛んな台地。
+北見盆地|きたみぼんち|北海道東部でタマネギなどの栽培が盛んな盆地。
+アイヌ民族|あいぬみんぞく|北海道などに先住し、独自の言語や文化を持つ民族。
+開拓使|かいたくし|明治政府が北海道の開拓・行政のために設置した機関。
+乳牛|にゅうぎゅう|主に乳を生産する目的で飼育されるウシ。
+火山灰土|かざんばいど|火山の噴出物を主な母材としてできた土壌。
+品種改良|ひんしゅかいりょう|作物や家畜の品種を、目的に合う性質へ改良すること。
+冷害|れいがい|低温によって農作物の生育が悪くなり被害が出ること。
+三陸海岸|さんりくかいがん|主に岩手県から宮城県北部にかけての太平洋岸で、入り江の多い海岸。
+奥羽山脈|おううさんみゃく|東北地方の中央部を南北に連なる山脈。
+最上川|もがみがわ|山形県内を主に流れ、酒田市で日本海に注ぐ河川。
+米の単作|こめのたんさく|主に米という一種類の作物を栽培する農業。
+仙台平野|せんだいへいや|宮城県中部・南部の太平洋側に広がる平野。
+ねぶた祭|ねぶたまつり|青森市で大型の灯籠を引き回す夏祭り。
+雪まつり|ゆきまつり|札幌市で雪像や氷像が展示される冬の祭り。
+北関東工業地域|きたかんとうこうぎょうちいき|群馬・栃木・茨城県などの内陸部を中心とする工業地域。
+鹿島臨海工業地域|かしまりんかいこうぎょうちいき|茨城県の鹿島港周辺にある鉄鋼・石油化学などの工業地域。
+京葉工業地域|けいようこうぎょうちいき|千葉県の東京湾岸にある鉄鋼・石油化学などの工業地域。
+東海工業地域|とうかいこうぎょうちいき|浜松市など静岡県を中心とする工業地域。
+北陸工業地域|ほくりくこうぎょうちいき|富山県など北陸地方に広がる化学・機械・繊維などの工業地域。
+甲府盆地|こうふぼんち|山梨県にあり、ブドウやモモの栽培が盛んな盆地。
+八ヶ岳|やつがたけ|長野・山梨県境付近に連なる山々で、すそ野は高原野菜などの産地。
+越後平野|えちごへいや|新潟県の信濃川・阿賀野川下流などに広がる稲作地帯。
+輪中|わじゅう|洪水から集落や農地を守るため、堤防で周囲を囲んだ地域。
+琵琶湖|びわこ|滋賀県にある日本で面積が最大の湖。
+大阪平野|おおさかへいや|大阪湾の東側に広がる平野。
+瀬戸内工業地域|せとうちこうぎょうちいき|瀬戸内海沿岸に広がる鉄鋼・化学・機械などの工業地域。
+中国山地|ちゅうごくさんち|中国地方の中央部を東西に連なる山地。
+鳥取砂丘|とっとりさきゅう|鳥取市の日本海岸に広がる代表的な砂丘。
+宍道湖|しんじこ|島根県東部にある汽水湖で、シジミ漁が盛ん。
+促成栽培|そくせいさいばい|温暖な気候や施設を利用して通常より早く出荷する栽培。
+四国山地|しこくさんち|四国地方の中央部を東西に連なる山地。
+讃岐平野|さぬきへいや|香川県の瀬戸内海側に広がり、ため池が多く見られる平野。
+筑紫平野|つくしへいや|九州北部の筑後川下流などに広がる稲作の盛んな平野。
+シラス台地|しらすだいち|南九州に広がる火山噴出物が堆積してできた台地。
+カルデラ|かるでら|火山活動によってできた大規模なくぼ地。
+阿蘇山|あそさん|熊本県にあり、大きなカルデラを持つ火山。
+桜島|さくらじま|鹿児島湾に位置する活発な火山。
+北九州工業地域|きたきゅうしゅうこうぎょうちいき|北九州市などを中心とし、鉄鋼業などで発達した工業地域。
+二期作|にきさく|同じ農地で一年に同じ作物を二回栽培すること。
+二毛作|にもうさく|同じ農地で一年に異なる二種類の作物を栽培すること。
+施設園芸農業|しせつえんげいのうぎょう|温室やビニールハウスなどを利用して野菜・花などを栽培する農業。
+耕作放棄地|こうさくほうきち|以前は耕作されていたが、耕作されなくなった土地。
+食料自給率|しょくりょうじきゅうりつ|国内の食料消費が国内生産でどの程度まかなわれているかを示す割合。
+六次産業化|ろくじさんぎょうか|農林漁業者が生産に加え加工や販売などにも取り組むこと。
+第一次産業|だいいちじさんぎょう|農業・林業・漁業など自然から直接生産物を得る産業。
+第二次産業|だいにじさんぎょう|製造業・建設業など原材料を加工する産業。
+第三次産業|だいさんじさんぎょう|商業・サービス業など第一次・第二次産業以外の産業。
+重化学工業|じゅうかがくこうぎょう|鉄鋼・機械・化学などの工業の総称。
+軽工業|けいこうぎょう|繊維・食品など比較的軽い製品をつくる工業の総称。
+石油化学コンビナート|せきゆかがくこんびなーと|石油化学関連工場などが配管等で結び付き集積する工業施設群。
+工業団地|こうぎょうだんち|工場を計画的に集めるために整備された区域。
+情報通信技術|じょうほうつうしんぎじゅつ|コンピューターや通信ネットワークなどを用いる技術。
+地産地消|ちさんちしょう|地域で生産したものをその地域で消費すること。
+再生可能エネルギー|さいせいかのうえねるぎー|太陽光・風力・水力など自然の過程で補充されるエネルギー。
+臨海部|りんかいぶ|海に面し、港湾や工場などが立地することも多い地域。
+歴史|世界の古代・中世
+文明|ぶんめい|都市・文字・政治組織などを伴って発展した人間社会や文化。
+メソポタミア文明|めそぽたみあぶんめい|チグリス川・ユーフラテス川流域に栄えた古代文明。
+エジプト文明|えじぷとぶんめい|ナイル川流域に栄え、ピラミッドなどを残した古代文明。
+インダス文明|いんだすぶんめい|インダス川流域でモヘンジョダロなどの都市を築いた文明。
+中国文明|ちゅうごくぶんめい|黄河・長江流域などを中心に発展した古代文明。
+くさび形文字|くさびがたもじ|メソポタミアなどで粘土板に刻まれた文字。
+象形文字|しょうけいもじ|物の形をかたどって作られた文字。
+甲骨文字|こうこつもじ|古代中国で亀の甲羅や獣の骨に刻まれた文字。
+ハンムラビ法典|はんむらびほうてん|古代バビロニアの王が制定した法典。
+始皇帝|しこうてい|紀元前221年に中国を統一した秦の王。
+万里の長城|ばんりのちょうじょう|中国北部で異民族の侵入などを防ぐため築かれた長大な城壁。
+シルクロード|しるくろーど|ユーラシアを東西に結んだ交易路の総称。
+儒教|じゅきょう|孔子の教えをもとに発展した思想。
+ポリス|ぽりす|古代ギリシャに成立した都市国家。
+アテネ|あてね|古代ギリシャで民主政治が発展した都市国家。
+アレクサンドロス大王|あれくさんどろすだいおう|マケドニアから東方遠征を行い大帝国を築いた王。
+ヘレニズム文化|へれにずむぶんか|ギリシャ文化と東方の文化が融合して発展した文化。
+ローマ帝国|ろーまていこく|地中海世界を広く支配した古代の帝国。
+十字軍|じゅうじぐん|中世ヨーロッパから聖地などに派遣された遠征軍。
+モンゴル帝国|もんごるていこく|チンギス・ハンらによってユーラシアに築かれた帝国。
+チンギス・ハン|ちんぎすはん|モンゴル帝国の基礎を築いた人物。
+フビライ・ハン|ふびらいはん|元を建て、中国を支配したモンゴル帝国の皇帝。
+ルネサンス|るねさんす|古代ギリシャ・ローマ文化の復興を目指してヨーロッパで起きた文化運動。
+宗教改革|しゅうきょうかいかく|16世紀のヨーロッパでカトリック教会を批判して起こった改革運動。
+ルター|るたー|免罪符などを批判し、宗教改革のきっかけをつくった人物。
+歴史|古代
+打製石器|だせいせっき|石を打ち欠いて作られた石器。
+磨製石器|ませいせっき|石の表面を磨いて作られた石器。
+貝塚|かいづか|食べ物の貝殻などが捨てられて堆積した遺跡。
+竪穴住居|たてあなじゅうきょ|地面を掘り下げ、その上に屋根をかけた住居。
+土偶|どぐう|縄文時代に作られた人などの形をした土製品。
+縄文土器|じょうもんどき|縄目の文様などが特徴的な縄文時代の土器。
+弥生土器|やよいどき|弥生時代に使用された、薄手で比較的硬い土器。
+高床倉庫|たかゆかそうこ|床を地面より高くした、穀物の保管などに用いられた建物。
+銅鐸|どうたく|弥生時代に祭りなどに使われたと考えられる釣り鐘形の青銅器。
+吉野ヶ里遺跡|よしのがりいせき|佐賀県にある弥生時代の大規模な環壕集落跡。
+三内丸山遺跡|さんないまるやまいせき|青森市にある縄文時代の大規模な集落跡。
+邪馬台国|やまたいこく|中国の史書に記され、卑弥呼が治めたとされる国。
+大和政権|やまとせいけん|奈良盆地周辺を中心に各地の豪族を束ねた古代の政権。
+前方後円墳|ぜんぽうこうえんふん|上から見ると四角形と円形を組み合わせた形の古墳。
+渡来人|とらいじん|古代に大陸や朝鮮半島などから日本へ移り住んだ人々。
+蘇我氏|そがし|仏教受容などをめぐり物部氏と対立し、権力を強めた豪族。
+小野妹子|おののいもこ|推古天皇の時代に隋へ使節として派遣された人物。
+飛鳥文化|あすかぶんか|日本で最初の本格的な仏教文化。
+法隆寺|ほうりゅうじ|奈良県斑鳩町にある、世界最古級の木造建築で知られる寺院。
+中大兄皇子|なかのおおえのおうじ|中臣鎌足らと蘇我氏を倒し、後に天智天皇となった人物。
+中臣鎌足|なかとみのかまたり|中大兄皇子と協力して蘇我氏を倒し、藤原姓を授けられた人物。
+壬申の乱|じんしんのらん|672年に皇位継承をめぐり起きた内乱。
+大宝律令|たいほうりつりょう|701年に制定され、律令国家の基礎となった法典。
+租庸調|そようちょう|律令制度で人々に課された租・庸・調の税の総称。
+口分田|くぶんでん|律令制度で一定の年齢に達した人々に班給された田。
+国司|こくし|律令制度で中央から地方の国へ派遣された役人。
+郡司|ぐんじ|律令制度で地方の郡を治めた役人。
+天平文化|てんぴょうぶんか|奈良時代の国際色豊かな仏教文化。
+東大寺|とうだいじ|聖武天皇の時代に奈良に建てられ、大仏で知られる寺院。
+正倉院|しょうそういん|東大寺の宝物などを保管した校倉造の倉庫。
+鑑真|がんじん|苦難の末に来日して正しい戒律を伝えた唐の僧。
+遣唐使|けんとうし|日本が唐の制度や文化を学ぶために派遣した使節。
+最澄|さいちょう|平安時代に日本の天台宗を広めた僧。
+空海|くうかい|平安時代に日本の真言宗を広めた僧。
+藤原道長|ふじわらのみちなが|平安時代の摂関政治の最盛期を築いた貴族。
+源氏物語|げんじものがたり|紫式部が著した平安時代の長編物語。
+枕草子|まくらのそうし|清少納言が著した平安時代の随筆。
+荘園|しょうえん|貴族・寺社などが所有・支配した私的な土地。
+平清盛|たいらのきよもり|武士として初めて太政大臣となり日宋貿易を進めた人物。
+日宋貿易|にっそうぼうえき|平安時代末期などに日本と宋の間で行われた貿易。
+歴史|中世
+鎌倉幕府|かまくらばくふ|源頼朝が鎌倉を拠点として築いた武家政権。
+執権|しっけん|鎌倉幕府で将軍を補佐し、北条氏が代々務めた役職。
+六波羅探題|ろくはらたんだい|承久の乱の後に鎌倉幕府が京都に置いた役職。
+北条泰時|ほうじょうやすとき|御成敗式目を制定した鎌倉幕府の執権。
+北条時宗|ほうじょうときむね|元寇の際に鎌倉幕府の執権を務めた人物。
+文永の役|ぶんえいのえき|1274年に起きた最初の元による日本侵攻。
+弘安の役|こうあんのえき|1281年に起きた二度目の元による日本侵攻。
+永仁の徳政令|えいにんのとくせいれい|1297年に鎌倉幕府が御家人救済のために出した法令。
+南北朝時代|なんぼくちょうじだい|吉野と京都に朝廷が分かれて対立した時代。
+室町幕府|むろまちばくふ|足利氏が京都を中心に築いた武家政権。
+守護大名|しゅごだいみょう|室町時代、守護として任命されながら領国支配を強めた大名。
+足利義満|あしかがよしみつ|南北朝を統一し、金閣を建てた室町幕府の将軍。
+足利義政|あしかがよしまさ|銀閣を建て、東山文化と結び付く室町幕府の将軍。
+倭寇|わこう|中世の東アジア沿岸で活動した海賊的な集団。
+惣村|そうそん|中世後期、村人たちが自治的に運営した村。
+土一揆|つちいっき|中世、農民などが徳政令を求めるなどして起こした一揆。
+一向一揆|いっこういっき|浄土真宗の信者らが結んで起こした一揆。
+下剋上|げこくじょう|地位の低い者が実力で上の者を倒す風潮。
+座|ざ|中世、商工業者が特権を得るために結成した同業者組織。
+六斎市|ろくさいいち|月に六回開かれた定期市。
+北山文化|きたやまぶんか|足利義満の時代に栄え、金閣に代表される文化。
+東山文化|ひがしやまぶんか|足利義政の時代に発展し、銀閣に代表される文化。
+書院造|しょいんづくり|床の間などを備え、武家の住宅で発達した建築様式。
+水墨画|すいぼくが|主に墨の濃淡を用いて描く絵画。
+雪舟|せっしゅう|室町時代に活躍した水墨画家。
+能|のう|観阿弥・世阿弥らが大成した歌舞劇。
+歴史|近世
+鉄砲伝来|てっぽうでんらい|1543年、種子島に漂着したポルトガル人が火器を伝えた出来事。
+フランシスコ・ザビエル|ふらんしすこざびえる|1549年に来日しキリスト教を伝えた宣教師。
+南蛮貿易|なんばんぼうえき|戦国時代から江戸初期にポルトガル人・スペイン人などと行われた貿易。
+織田信長|おだのぶなが|楽市楽座などを行い、室町幕府を滅ぼした戦国武将。
+豊臣秀吉|とよとみひでよし|全国を統一し、太閤検地や刀狩を行った人物。
+徳川家康|とくがわいえやす|関ヶ原の戦いに勝利し、江戸に幕府を開いた人物。
+桃山文化|ももやまぶんか|安土桃山時代の豪華で壮大な文化。
+千利休|せんのりきゅう|わび茶を大成した安土桃山時代の茶人。
+大名|だいみょう|江戸時代に一万石以上の石高を持つ武士。
+親藩|しんぱん|徳川将軍家の一族である大名。
+譜代大名|ふだいだいみょう|関ヶ原の戦い以前から徳川氏に従っていた大名。
+外様大名|とざまだいみょう|関ヶ原の戦いの前後に徳川氏の支配下に入った大名。
+朱印船貿易|しゅいんせんぼうえき|幕府の朱印状を持つ船によって行われた海外貿易。
+日本町|にほんまち|朱印船貿易期などに東南アジア各地に形成された日本人の居住地。
+島原・天草一揆|しまばらあまくさいっき|1637年から翌年に島原・天草で起きた大規模な一揆。
+出島|でじま|長崎に造られ、鎖国期にオランダとの貿易の拠点となった人工島。
+朝鮮通信使|ちょうせんつうしんし|江戸時代に朝鮮から日本に派遣された外交使節。
+琉球王国|りゅうきゅうおうこく|沖縄を中心とし、中国や日本などとの交易で栄えた王国。
+年貢|ねんぐ|領主が農民などから毎年徴収した米などの租税。
+五人組|ごにんぐみ|江戸時代、連帯責任などを負わせるため村や町で編成された組織。
+村請制|むらうけせい|村全体で年貢納入に責任を負う仕組み。
+新田開発|しんでんかいはつ|未耕地などを開墾して新たな耕地を増やす事業。
+千歯こき|せんばこき|江戸時代に普及した、稲などの穂から実を外す農具。
+備中ぐわ|びっちゅうぐわ|刃が数本に分かれて田畑を耕しやすくなった農具。
+商品作物|しょうひんさくもつ|自家消費ではなく販売する目的で栽培される作物。
+問屋制家内工業|といやせいかないこうぎょう|商人が原料や道具などを生産者に渡し、家で製品を作らせて買い取る生産方式。
+工場制手工業|こうじょうせいしゅこうぎょう|労働者を作業場に集め、手作業の分業で生産する方式。
+蔵屋敷|くらやしき|諸藩が大坂などに置いた年貢米などを保管・販売する施設。
+天下の台所|てんかのだいどころ|全国から米や特産品が集まった江戸時代の大坂の呼び名。
+菱垣廻船|ひがきかいせん|大坂から江戸へ日用品などを運んだ、菱形の垣を持つ船。
+株仲間|かぶなかま|幕府や藩から営業上の特権を認められた商工業者の団体。
+元禄文化|げんろくぶんか|江戸時代前期、上方の町人を中心に栄えた文化。
+化政文化|かせいぶんか|江戸時代後期、江戸の町人を中心に栄えた文化。
+井原西鶴|いはらさいかく|浮世草子を著し、元禄期に活躍した作家。
+松尾芭蕉|まつおばしょう|俳諧を大成し『おくのほそ道』を著した人物。
+近松門左衛門|ちかまつもんざえもん|人形浄瑠璃や歌舞伎の脚本を書いた元禄期の作家。
+浮世絵|うきよえ|江戸時代の人々の生活や風景などを描いた絵画・版画。
+寺子屋|てらこや|江戸時代に庶民の子どもが読み書き・そろばんなどを学んだ施設。
+藩校|はんこう|江戸時代に各藩が主に武士の教育のために設置した学校。
+杉田玄白|すぎたげんぱく|『解体新書』の翻訳に関わった蘭学者。
+本居宣長|もとおりのりなが|『古事記伝』を著した国学者。
+伊能忠敬|いのうただたか|全国を測量し、精密な日本地図作成の基礎を築いた人物。
+大塩平八郎の乱|おおしおへいはちろうのらん|1837年、大坂で元与力が救民を訴えて起こした反乱。
+百姓一揆|ひゃくしょういっき|近世に農民たちが年貢軽減などを求めて起こした集団行動。
+打ちこわし|うちこわし|米価高騰などに苦しんだ民衆が商家を襲う行動。
+歴史|世界の近現代
+大航海時代|だいこうかいじだい|15世紀末ごろからヨーロッパ諸国が海を越えて進出した時代。
+コロンブス|ころんぶす|1492年に大西洋を横断しカリブ海の島に到達した航海者。
+バスコ・ダ・ガマ|ばすこだがま|アフリカ南端を回ってインドに到達したポルトガルの航海者。
+マゼラン|まぜらん|部下の船が世界一周を達成した遠征の指揮者。
+絶対王政|ぜったいおうせい|国王が強大な権力を握った近世ヨーロッパの政治体制。
+市民革命|しみんかくめい|市民などが旧来の身分制や専制的な支配を変えようとした革命。
+名誉革命|めいよかくめい|1688年、イギリスで議会が国王を交代させた政治変革。
+権利の章典|けんりのしょうてん|1689年、イギリスで議会の権利などを確認した文書。
+アメリカ独立宣言|あめりかどくりつせんげん|1776年、北アメリカの13植民地が独立を宣言した文書。
+フランス革命|ふらんすかくめい|1789年にフランスで始まり、旧体制を変革した革命。
+人権宣言|じんけんせんげん|フランス革命期に自由・平等などの原理を示した宣言。
+産業革命|さんぎょうかくめい|機械の導入によって工業生産や社会の仕組みが大きく変化した変革。
+資本主義|しほんしゅぎ|生産手段の私有と市場での経済活動を基礎とする経済体制。
+社会主義|しゃかいしゅぎ|生産手段の社会的所有などによる経済社会の実現を目指す思想・体制。
+アヘン戦争|あへんせんそう|1840年にイギリスと清の間で始まった戦争。
+南京条約|なんきんじょうやく|アヘン戦争後に結ばれ、香港島割譲などを定めた条約。
+太平天国の乱|たいへいてんごくのらん|洪秀全を中心として19世紀半ばに清で起こった反乱。
+南北戦争|なんぼくせんそう|1861年から1865年まで続いたアメリカの内戦。
+リンカーン|りんかーん|アメリカ南北戦争期の大統領で、奴隷解放宣言を発した人物。
+帝国主義|ていこくしゅぎ|列強が他地域へ勢力を拡大し植民地支配などを進めた政策・傾向。
+辛亥革命|しんがいかくめい|1911年に中国で起こり、清の滅亡につながった革命。
+孫文|そんぶん|三民主義を唱え、中華民国の成立に尽力した人物。
+第一次世界大戦|だいいちじせかいたいせん|1914年から1918年まで続いた世界規模の戦争。
+ロシア革命|ろしあかくめい|1917年、帝政ロシアを崩壊させ社会主義政権の成立につながった革命。
+ベルサイユ条約|べるさいゆじょうやく|第一次世界大戦後、連合国とドイツの間に結ばれた講和条約。
+五四運動|ごしうんどう|1919年、中国で学生らが反帝国主義などを訴えた運動。
+三・一独立運動|さんいちどくりつうんどう|1919年、日本の植民地支配下の朝鮮で起こった独立運動。
+ニューディール政策|にゅーでぃーるせいさく|世界恐慌に対してアメリカのローズベルト政権が進めた政策。
+ブロック経済|ぶろっくけいざい|世界恐慌後、宗主国と植民地などの圏内で貿易を囲い込む経済政策。
+ファシズム|ふぁしずむ|第一次世界大戦後などに現れた国家主義的・独裁的な政治運動。
+第二次世界大戦|だいにじせかいたいせん|1939年から1945年まで続いた世界規模の戦争。
+冷戦|れいせん|第二次世界大戦後のアメリカ中心の西側とソ連中心の東側の対立。
+朝鮮戦争|ちょうせんせんそう|1950年に朝鮮半島で始まった戦争。
+ベトナム戦争|べとなむせんそう|冷戦期にベトナムを舞台として続いた戦争。
+ベルリンの壁|べるりんのかべ|冷戦期に西ベルリンを囲み、1989年に開放された壁。
+歴史|近現代
+ペリー|ぺりー|1853年に浦賀に来航し、日本に開国を求めたアメリカの提督。
+井伊直弼|いいなおすけ|日米修好通商条約締結を進め、安政の大獄を行った大老。
+安政の大獄|あんせいのたいごく|井伊直弼が幕府に反対する大名や志士などを処罰した事件。
+桜田門外の変|さくらだもんがいのへん|1860年、江戸城の桜田門外で井伊直弼が襲われた事件。
+尊王攘夷|そんのうじょうい|天皇を尊び、外国勢力を排斥しようとする幕末の思想・運動。
+薩長同盟|さっちょうどうめい|1866年、薩摩藩と長州藩が結んだ同盟。
+坂本龍馬|さかもとりょうま|薩長同盟の仲介などで知られる幕末の志士。
+王政復古の大号令|おうせいふっこのだいごうれい|1867年、幕府を廃し新政府の成立を宣言した布告。
+戊辰戦争|ぼしんせんそう|新政府軍と旧幕府側が戦った1868年から翌年の内戦。
+五箇条の御誓文|ごかじょうのごせいもん|明治政府が1868年に示した新しい政治の基本方針。
+版籍奉還|はんせきほうかん|1869年に藩主が土地と人民を朝廷に返した改革。
+四民平等|しみんびょうどう|明治初期に江戸時代の身分制の原則を改めようとした政策・理念。
+学制|がくせい|1872年に公布され、全国的な学校制度の整備を目指した法令。
+岩倉使節団|いわくらしせつだん|明治初期、条約改正の予備交渉や欧米視察のため派遣された使節団。
+富岡製糸場|とみおかせいしじょう|群馬県に開設された明治政府の官営模範工場。
+板垣退助|いたがきたいすけ|民撰議院設立建白書を提出し、自由民権運動を進めた人物。
+西南戦争|せいなんせんそう|1877年、西郷隆盛らと明治政府との間で起こった内戦。
+国会開設の勅諭|こっかいかいせつのちょくゆ|1881年、政府が1890年の国会開設を約束した詔書。
+伊藤博文|いとうひろぶみ|初代内閣総理大臣となり、明治憲法の制定に関わった人物。
+帝国議会|ていこくぎかい|大日本帝国憲法下で貴族院と衆議院から構成された議会。
+領事裁判権|りょうじさいばんけん|外国人が居住国の裁判を受けず、自国領事による裁判を受ける権利。
+関税自主権|かんぜいじしゅけん|国が輸出入品への関税率を自主的に定める権利。
+陸奥宗光|むつむねみつ|1894年に領事裁判権の撤廃を実現した外務大臣。
+小村寿太郎|こむらじゅたろう|1911年に関税自主権の完全回復を実現した外務大臣。
+八幡製鉄所|やはたせいてつしょ|1901年に操業を開始した官営製鉄所。
+足尾銅山鉱毒事件|あしおどうざんこうどくじけん|栃木県の銅山から流出した鉱毒で渡良瀬川流域に被害が出た事件。
+田中正造|たなかしょうぞう|足尾銅山の鉱毒被害の救済を訴えた政治家。
+米騒動|こめそうどう|1918年、米価の急騰に対する抗議が全国に広がった出来事。
+原敬|はらたかし|1918年に本格的な政党内閣を組織した首相。
+普通選挙|ふつうせんきょ|一定年齢以上の国民に、財産などによらず選挙権を認める制度。
+治安維持法|ちあんいじほう|1925年、国体の変革や私有財産制度の否認を目的とする結社などを取り締まるため制定された法律。
+五・一五事件|ごいちごじけん|1932年、犬養毅首相が殺害され政党内閣の終わりにつながった事件。
+二・二六事件|ににろくじけん|1936年、陸軍の青年将校らが起こした反乱事件。
+日中戦争|にっちゅうせんそう|1937年の盧溝橋事件を機に全面化した日本と中国の戦争。
+国家総動員法|こっかそうどういんほう|1938年、政府が人的・物的資源を戦時体制に動員する権限を得た法律。
+太平洋戦争|たいへいようせんそう|1941年から1945年に太平洋地域などで日本と連合国が戦った戦争。
+ポツダム宣言|ぽつだむせんげん|1945年に連合国が日本に降伏を要求した宣言。
+連合国軍総司令部|れんごうこくぐんそうしれいぶ|第二次世界大戦後、日本の占領政策を指揮した機関。
+農地改革|のうちかいかく|戦後、地主の農地を買い上げて小作農などに売り渡した改革。
+財閥解体|ざいばつかいたい|戦後、経済力の集中を改めるため巨大企業集団を解体した改革。
+労働組合法|ろうどうくみあいほう|労働者の団結などを保障するため戦後に制定された法律。
+日米安全保障条約|にちべいあんぜんほしょうじょうやく|日本とアメリカの安全保障に関する条約。
+日ソ共同宣言|にっそきょうどうせんげん|1956年、日本とソ連の国交回復などを定めた宣言。
+日韓基本条約|にっかんきほんじょうやく|1965年、日本と大韓民国の国交を正常化した条約。
+日中共同声明|にっちゅうきょうどうせいめい|1972年、日本と中華人民共和国の国交正常化を定めた声明。
+石油危機|せきゆきき|1973年などに起きた原油価格の急騰による世界的な経済混乱。
+バブル経済|ばぶるけいざい|日本で1980年代後半などに地価や株価が実体経済以上に上昇した状況。
+公民|現代社会
+グローバル化|ぐろーばるか|人・物・資金・情報などが国境を越えて移動し、世界の結び付きが強まること。
+情報化|じょうほうか|情報通信技術の普及により情報の役割が増大すること。
+少子化|しょうしか|子どもの数や割合が減少していく現象。
+高齢化|こうれいか|総人口に占める高齢者の割合が高まる現象。
+核家族|かくかぞく|夫婦のみ、または親と未婚の子どもなどからなる家族。
+共生社会|きょうせいしゃかい|多様な人々が互いの違いを尊重し、支え合って暮らす社会。
+バリアフリー|ばりあふりー|障がいのある人や高齢者などの生活を妨げる障壁を取り除く考え方。
+ユニバーサルデザイン|ゆにばーさるでざいん|年齢や障がいなどにかかわらず多くの人が利用できるように設計する考え方。
+多様性|たようせい|人々の属性・価値観・文化などがさまざまであること。
+伝統文化|でんとうぶんか|地域や社会で世代を超えて受け継がれてきた文化。
+合意|ごうい|話し合いなどを通じて互いに意見が一致すること。
+効率|こうりつ|限られた資源や時間などでより大きな成果を得るという観点。
+公正|こうせい|機会や結果、手続きなどが不当に偏らないという考え方。
+公民|人権と憲法
+憲法|けんぽう|国家の基本的な仕組みと国民の権利などを定める最高法規。
+人権思想|じんけんしそう|すべての人が尊重されるべき権利を持つという思想。
+自然権|しぜんけん|人間が生まれながらに持つと考えられる権利。
+社会契約説|しゃかいけいやくせつ|人々の契約に基づいて国家や政府が成立するという考え方。
+法の支配|ほうのしはい|権力者も法に従い、人権を保障するという原則。
+信教の自由|しんきょうのじゆう|宗教を信じることや信じないことを自由に選べる権利。
+表現の自由|ひょうげんのじゆう|自分の考えなどを自由に表明する権利。
+学問の自由|がくもんのじゆう|学問の研究やその成果の発表などを自由に行う権利。
+思想・良心の自由|しそうりょうしんのじゆう|内心の思想や信念を国家から強制されない自由。
+職業選択の自由|しょくぎょうせんたくのじゆう|自分の職業を自由に選択する権利。
+黙秘権|もくひけん|自己に不利益な供述などを強制されない権利。
+請願権|せいがんけん|国や地方公共団体などに希望や意見を申し出る権利。
+国家賠償請求権|こっかばいしょうせいきゅうけん|公務員の違法な行為による損害の賠償を国などに求める権利。
+自己決定権|じこけっていけん|自分の生き方や私生活に関する事柄を自ら決める権利。
+男女共同参画社会|だんじょきょうどうさんかくしゃかい|男女が対等な構成員として社会のあらゆる分野に参画できる社会。
+子どもの権利条約|こどものけんりじょうやく|子どもの人権を国際的に保障する1989年に採択された条約。
+世界人権宣言|せかいじんけんせんげん|1948年国連総会で採択された基本的人権に関する宣言。
+国際人権規約|こくさいじんけんきやく|世界人権宣言の内容を具体化し、締約国に法的義務を課す国際条約。
+公民|政治と司法
+直接民主制|ちょくせつみんしゅせい|国民や住民が自ら政治の意思決定を行う制度。
+多数決|たすうけつ|複数の意見の中から、数の多い意見などで決定する方法。
+少数意見の尊重|しょうすういけんのそんちょう|多数決でも少数派の考えや権利を大切にするという原則。
+普通選挙|ふつうせんきょ|財産や性別などによらず、一定年齢以上の人に選挙権を認める制度。
+平等選挙|びょうどうせんきょ|選挙人の投票に原則同等の価値を認める原則。
+秘密選挙|ひみつせんきょ|どの候補者などに投票したか他人に知られないようにする選挙。
+直接選挙|ちょくせつせんきょ|選挙人が代表者を直接選ぶ選挙。
+政党|せいとう|政治的な考えや政策を共有し政権獲得などを目指す団体。
+与党|よとう|政権を担当する、または政権を支える政党。
+野党|やとう|政権を担当・支持しない立場で活動する政党。
+世論|よろん|社会の人々の間に形成される政治や社会問題などに関する意見。
+マスメディア|ますめでぃあ|新聞、テレビ、ラジオなど多くの人に情報を伝える媒体。
+国会|こっかい|日本の国権の最高機関で、唯一の立法機関。
+立法|りっぽう|法律を制定・改廃すること。
+行政|ぎょうせい|法律などに基づいて政治を具体的に実行する作用。
+司法|しほう|裁判を通じて法律を適用し、具体的な争いを解決する作用。
+衆議院の優越|しゅうぎいんのゆうえつ|一定の事項について参議院より衆議院の議決を優先する仕組み。
+通常国会|つうじょうこっかい|毎年一回召集され、予算などを審議する国会。
+臨時国会|りんじこっかい|必要に応じて召集される国会。
+特別国会|とくべつこっかい|衆議院解散後の総選挙の日から30日以内に召集される国会。
+連立政権|れんりつせいけん|複数の政党が協力して形成する政権。
+国務大臣|こくむだいじん|内閣を構成し、各省の行政などを担当する大臣。
+弾劾裁判所|だんがいさいばんしょ|罷免の訴追を受けた裁判官を裁判するために国会に設けられる機関。
+司法権の独立|しほうけんのどくりつ|裁判所や裁判官が他の国家機関などから干渉されず裁判を行う原則。
+民事裁判|みんじさいばん|私人間の権利や義務をめぐる争いなどを解決する裁判。
+刑事裁判|けいじさいばん|犯罪の有無と刑罰などを決める裁判。
+検察官|けんさつかん|犯罪を捜査し、刑事事件について公訴を提起・維持する官職。
+弁護士|べんごし|依頼者の権利や利益を守るため法律事務などを行う専門職。
+地方公共団体|ちほうこうきょうだんたい|都道府県や市町村など、地域の自治を担う公的団体。
+住民投票|じゅうみんとうひょう|地域の重要な問題について住民が投票で意思を示す方法。
+リコール|りこーる|住民が一定の手続きにより首長や議員の解職などを求める制度。
+地方分権|ちほうぶんけん|国の権限や財源を地方へ移し、地方の自主性を高めること。
+地方交付税交付金|ちほうこうふぜいこうふきん|自治体間の財源の不均衡などを調整するため国から交付される資金。
+公民|経済・国際社会
+家計|かけい|消費や貯蓄などを行う経済主体としての家庭。
+企業|きぎょう|財やサービスを生産・提供する経済主体。
+貨幣|かへい|価値の尺度・交換手段・価値の保存手段として用いられるもの。
+市場価格|しじょうかかく|市場で取引が行われるときの商品の価格。
+需要曲線|じゅようきょくせん|価格と需要量の関係を表す曲線。
+供給曲線|きょうきゅうきょくせん|価格と供給量の関係を表す曲線。
+均衡価格|きんこうかかく|需要量と供給量が一致する価格。
+寡占|かせん|少数の企業が市場の大部分を占める状態。
+株式|かぶしき|会社への出資者が持つ権利を表す単位。
+株主|かぶぬし|株式会社の株式を所有する者。
+配当|はいとう|企業が利益などの一部を株主へ分配すること。
+有限責任|ゆうげんせきにん|出資者が原則として出資額の範囲内で責任を負う仕組み。
+企業の社会的責任|きぎょうのしゃかいてきせきにん|企業が環境や人権、地域社会などに配慮して活動する責任。
+流通|りゅうつう|商品などが生産者から消費者へ届けられる過程。
+卸売業|おろしうりぎょう|小売業者などへ商品を販売する業種。
+小売業|こうりぎょう|主に最終消費者へ商品を販売する業種。
+消費者基本法|しょうひしゃきほんほう|消費者の権利の尊重と自立の支援などを基本理念とする法律。
+製造物責任法|せいぞうぶつせきにんほう|製品の欠陥で損害が生じた場合の製造業者等の賠償責任に関する法律。
+消費生活センター|しょうひせいかつせんたー|消費者トラブルについて相談などを受ける公的な窓口。
+預金|よきん|銀行などの金融機関に預けた金銭。
+利子|りし|金銭の貸し借りにおいて元本に加えて支払われる対価。
+間接金融|かんせつきんゆう|銀行などの金融機関を仲介して資金を融通する方法。
+直接金融|ちょくせつきんゆう|株式や債券などを通して資金の出し手と受け手を直接結ぶ方法。
+中央銀行|ちゅうおうぎんこう|通貨の発行や金融政策などを担う一国の中心的銀行。
+公開市場操作|こうかいしじょうそうさ|中央銀行が金融市場で国債などを売買し資金量を調整する手段。
+景気|けいき|経済活動の全体的な活発さの状態。
+好景気|こうけいき|生産や消費などが活発で経済の状態が良好な状況。
+不景気|ふけいき|生産や消費などが停滞し経済の状態が悪い状況。
+国民総所得|こくみんそうしょとく|一国の居住者が国内外で得た所得の総額を示す指標。
+国内総生産|こくないそうせいさん|一定期間に国内で生み出された付加価値の合計。
+歳入|さいにゅう|国や地方公共団体の一会計年度の収入。
+歳出|さいしゅつ|国や地方公共団体の一会計年度の支出。
+公共事業|こうきょうじぎょう|道路や河川など公共の施設や基盤を整備する事業。
+公共サービス|こうきょうさーびす|教育や消防など社会全体の利益のために提供するサービス。
+所得税|しょとくぜい|個人の所得に対して課される税。
+法人税|ほうじんぜい|法人の所得などに対して課される税。
+消費税|しょうひぜい|商品やサービスの消費に広く負担を求める税。
+住民税|じゅうみんぜい|都道府県や市町村の住民などに課される地方税。
+国債|こくさい|国が資金を調達するために発行する債券。
+所得の再分配|しょとくのさいぶんぱい|税や社会保障などを通じて所得の格差を調整すること。
+年金|ねんきん|老齢や障がいなどに対して継続的に給付される金銭。
+国民皆保険|こくみんかいほけん|原則としてすべての国民が公的医療保険に加入できる制度。
+国民皆年金|こくみんかいねんきん|原則として一定年齢の国民が公的年金制度に加入する仕組み。
+介護保険|かいごほけん|要介護状態などに対して介護サービス等を給付する社会保険。
+労働基準法|ろうどうきじゅんほう|賃金・労働時間など労働条件の最低基準を定める法律。
+団結権|だんけつけん|労働者が労働組合などを組織する権利。
+団体交渉権|だんたいこうしょうけん|労働者が使用者と団体で交渉する権利。
+団体行動権|だんたいこうどうけん|労働者がストライキなどの団体行動をする権利。
+労働組合|ろうどうくみあい|労働条件の維持改善などを目的に労働者が自主的に結成する団体。
+最低賃金|さいていちんぎん|使用者が労働者に支払わなければならない賃金の最低額。
+非正規雇用|ひせいきこよう|パート・アルバイト・契約社員など正規雇用以外の雇用形態。
+ワークライフバランス|わーくらいふばらんす|仕事と生活の調和を図る考え方。
+国際連合|こくさいれんごう|1945年発足した、国際平和や国際協力を目的とする組織。
+国連総会|こくれんそうかい|国際連合の全加盟国で構成される主要機関。
+常任理事国|じょうにんりじこく|国連安全保障理事会で恒久的に議席を持つ五つの国。
+拒否権|きょひけん|国連安保理の常任理事国が実質事項の決議案採択を阻止できる権限。
+国際司法裁判所|こくさいしほうさいばんしょ|国家間の法律上の紛争などを扱う国連の主要司法機関。
+平和維持活動|へいわいじかつどう|停戦監視などを通して国際平和の維持を目指す国連の活動。
+政府開発援助|せいふかいはつえんじょ|政府などが開発途上国の経済発展や福祉向上を支援する援助。
+非政府組織|ひせいふそしき|政府から独立して国際協力などの活動を行う民間組織。
+非営利組織|ひえいりそしき|利益の分配を目的としない民間組織。
+難民|なんみん|迫害のおそれなどのため自国の外に逃れ、保護を必要とする人。
+核拡散防止条約|かくかくさんぼうしじょうやく|核兵器の拡散防止・核軍縮・原子力の平和利用を柱とする条約。
+非核三原則|ひかくさんげんそく|核兵器を持たず、作らず、持ち込ませずという日本の原則。
+地球温暖化|ちきゅうおんだんか|温室効果ガスの増加などによって地球の平均気温が上昇する現象。
+温室効果ガス|おんしつこうかがす|二酸化炭素など地表からの赤外線を吸収し温室効果を生じさせる気体。
+パリ協定|ぱりきょうてい|2015年に採択された、気候変動対策の国際的な枠組み。
+持続可能な開発目標|じぞくかのうなかいはつもくひょう|2015年に国連で採択された、17の目標を含む世界共通の目標。
+世界貿易機関|せかいぼうえききかん|国際貿易のルールを管理し、貿易交渉などを行う国際機関。
+関税|かんぜい|輸入品などに課される税。
+自由貿易|じゆうぼうえき|関税などの貿易障壁をできるだけ減らして行う貿易。
+保護貿易|ほごぼうえき|関税などによって国内産業を外国との競争から保護する貿易政策。
+経済連携協定|けいざいれんけいきょうてい|貿易だけでなく投資や人の移動など幅広い経済関係を強める協定。
+`;
+let terms=[],cat='',topic='';const seenTerms=new Set();
+for(const line of raw.trim().split('\n')){const p=line.trim().split('|');if(p.length===2){[cat,topic]=p;continue}if(p.length===3&&!seenTerms.has(cat+'|'+p[0])){seenTerms.add(cat+'|'+p[0]);terms.push({id:terms.length,cat,topic,word:p[0],kana:p[1],hint:p[2]})}}
+const $=id=>document.getElementById(id);
+const mapping={
+'あ':['a'],'い':['i','yi'],'う':['u','wu','whu'],'え':['e'],'お':['o'],
+'か':['ka','ca'],'き':['ki'],'く':['ku','cu','qu'],'け':['ke'],'こ':['ko','co'],
+'さ':['sa'],'し':['shi','si','ci'],'す':['su'],'せ':['se','ce'],'そ':['so'],
+'た':['ta'],'ち':['chi','ti'],'つ':['tsu','tu'],'て':['te'],'と':['to'],
+'な':['na'],'に':['ni'],'ぬ':['nu'],'ね':['ne'],'の':['no'],
+'は':['ha'],'ひ':['hi'],'ふ':['fu','hu'],'へ':['he'],'ほ':['ho'],
+'ま':['ma'],'み':['mi'],'む':['mu'],'め':['me'],'も':['mo'],
+'や':['ya'],'ゆ':['yu'],'よ':['yo'],
+'ら':['ra'],'り':['ri'],'る':['ru'],'れ':['re'],'ろ':['ro'],'わ':['wa'],'を':['wo'],'ん':['n','nn',"n'"],
+'が':['ga'],'ぎ':['gi'],'ぐ':['gu'],'げ':['ge'],'ご':['go'],
+'ざ':['za'],'じ':['ji','zi'],'ず':['zu'],'ぜ':['ze'],'ぞ':['zo'],
+'だ':['da'],'ぢ':['di'],'づ':['du'],'で':['de'],'ど':['do'],
+'ば':['ba'],'び':['bi'],'ぶ':['bu'],'べ':['be'],'ぼ':['bo'],
+'ぱ':['pa'],'ぴ':['pi'],'ぷ':['pu'],'ぺ':['pe'],'ぽ':['po'],
+'ぁ':['xa','la'],'ぃ':['xi','li'],'ぅ':['xu','lu'],'ぇ':['xe','le'],'ぉ':['xo','lo'],
+'ゃ':['xya','lya'],'ゅ':['xyu','lyu'],'ょ':['xyo','lyo'],'っ':['xtu','ltu','xtsu','ltsu'],'ー':['-'],
+'しゃ':['sha','sya'],'しゅ':['shu','syu'],'しょ':['sho','syo'],'ちゃ':['cha','tya','cya'],'ちゅ':['chu','tyu','cyu'],'ちょ':['cho','tyo','cyo'],
+'じゃ':['ja','jya','zya'],'じゅ':['ju','jyu','zyu'],'じょ':['jo','jyo','zyo'],
+'きゃ':['kya'],'きゅ':['kyu'],'きょ':['kyo'],'ぎゃ':['gya'],'ぎゅ':['gyu'],'ぎょ':['gyo'],
+'にゃ':['nya'],'にゅ':['nyu'],'にょ':['nyo'],'ひゃ':['hya'],'ひゅ':['hyu'],'ひょ':['hyo'],
+'びゃ':['bya'],'びゅ':['byu'],'びょ':['byo'],'ぴゃ':['pya'],'ぴゅ':['pyu'],'ぴょ':['pyo'],
+'みゃ':['mya'],'みゅ':['myu'],'みょ':['myo'],'りゃ':['rya'],'りゅ':['ryu'],'りょ':['ryo'],
+'ぢゃ':['dya'],'ぢゅ':['dyu'],'ぢょ':['dyo'],'ふぁ':['fa','fwa'],'ふぃ':['fi','fwi'],'ふぇ':['fe','fwe'],'ふぉ':['fo','fwo'],
+'てぃ':['thi','tei'],'でぃ':['dhi','dei'],'でゅ':['dyu','dhu'],'とぅ':['twu','tou'],'どぅ':['dwu','dou'],
+'うぃ':['wi','whi'],'うぇ':['we','whe'],'しぇ':['she','sye'],'じぇ':['je','jye','zye'],'ちぇ':['che','tye','cye']
+};
+// The matcher is a DAG of kana boundaries. Alternative spellings are edges.
+// Small kana can be entered together with the preceding kana or separately.
+function graph(kana){
+ const g=Array.from({length:kana.length+1},()=>[]);
+ for(let i=0;i<kana.length;i++){
+  const c=kana[i],pair=kana.slice(i,i+2);
+  if(pair.length===2&&mapping[pair])for(const s of mapping[pair])g[i].push({s,end:i+2});
+  if(!mapping[c])throw Error('未対応のかな: '+c+' ('+kana+')');
+  let variants=mapping[c];
+  if(c==='ん'&&(!kana[i+1]||/^[あいうえおやゆよなにぬねのん]/.test(kana[i+1])))variants=['nn',"n'"];
+  for(const s of variants)g[i].push({s,end:i+1});
+ }
+ for(let i=0;i<kana.length-1;i++)if(kana[i]==='っ'){
+   const doubled=[];
+   for(const edge of g[i+1]){
+    const h=edge.s[0];
+    if(/^[bcdfghjklmpqrstvwxyz]$/.test(h)&&!['x','l'].includes(h)){
+     doubled.push({s:h+edge.s,end:edge.end});
+     if(edge.s.startsWith('ch'))doubled.push({s:'t'+edge.s,end:edge.end});
+    }
+   }
+   g[i]=[...doubled,...g[i]];
+ }
+ return g;
+}
+function canonical(g,i=0){if(i===g.length-1)return '';const e=g[i][0];return e.s+canonical(g,e.end)}
+function matchPrefix(g,input){
+ const found=[];const memo=new Set();
+ function walk(i,pos){
+  const key=i+','+pos;if(memo.has(key))return;memo.add(key);
+  if(i===g.length-1){if(pos===input.length)found.push({rest:'',done:true});return}
+  if(pos===input.length){found.push({rest:canonical(g,i),done:false});return}
+  const tail=input.slice(pos);
+  for(const edge of g[i]){
+   if(tail.startsWith(edge.s))walk(edge.end,pos+edge.s.length);
+   else if(edge.s.startsWith(tail))found.push({rest:edge.s.slice(tail.length)+canonical(g,edge.end),done:false});
+  }
+ }
+ walk(0,0);
+ return found.find(x=>x.done)||found[0]||null;
+}
+terms.forEach(t=>{t.g=graph(t.kana);t.roman=canonical(t.g)});
+const aliases={
+ '冷帯':['亜寒帯','あかんたい'],'日本海流':['黒潮','くろしお'],'千島海流':['親潮','おやしお'],'アセアン':['ASEAN','東南アジア諸国連合','とうなんあじあしょこくれんごう'],
+ 'ヨーロッパ連合':['欧州連合','おうしゅうれんごう','EU','欧州連合（EU）'],'石油輸出国機構':['OPEC','オペック','おぺっく'],
+ '排他的経済水域':['EEZ','イーイーゼット','いいぜっと','いーいーぜっと'],'日本標準時':['JST'],'フォッサマグナ':['フォッサ・マグナ'],
+ '日本アルプス':['にほんあるぷす'],'人的・物的資源':['人的物的資源'],'アイヌ民族':['アイヌ','あいぬ'],
+ 'シラス台地':['しらす台地'],'工場制手工業':['マニュファクチュア','まにゅふぁくちゅあ'],
+ '日付変更線':['国際日付変更線','こくさいひづけへんこうせん'],'アマゾン熱帯林':['アマゾン熱帯雨林','あまぞんねったいうりん','アマゾンの熱帯雨林','あまぞんのねったいうりん'],
+ '日本海流':['黒潮','くろしお'],'ヒンドゥー教':['ヒンズー教','ひんずーきょう'],'イスラム教':['イスラーム教','いすらーむきょう'],
+ 'ねぶた祭':['青森ねぶた祭','あおもりねぶたまつり','ねぶた祭り'],'雪まつり':['さっぽろ雪まつり','さっぽろゆきまつり','札幌雪まつり'],
+ '中京工業地帯':['中京工業地域','ちゅうきょうこうぎょうちいき'],'北九州工業地域':['北九州工業地帯','きたきゅうしゅうこうぎょうちたい'],
+ '泥炭地':['泥炭土','でいたんど'],'火山灰土':['火山灰土壌','かざんばいどじょう'],'石油化学コンビナート':['コンビナート','こんびなーと'],
+ '六次産業化':['6次産業化'],'石油危機':['オイルショック','おいるしょっく'],'情報通信技術':['ICT','アイシーティー','あいしーてぃー'],
+ '大和政権':['ヤマト政権','やまと王権','大和王権','やまとおうけん'],'聖徳太子':['厩戸王','うまやどのおう','厩戸皇子','うまやどのおうじ'],
+ '中国文明':['古代中国文明','こだいちゅうごくぶんめい'],'くさび形文字':['楔形文字','くさびがたもじ'],'前方後円墳':['前方後円古墳'],
+ 'チンギス・ハン':['チンギスハン','ジンギスカン','じんぎすかん'],'フビライ・ハン':['フビライハン','クビライ・ハン','くびらいはん'],
+ 'アレクサンドロス大王':['アレクサンドロス','あれくさんどろす','アレキサンダー大王','あれきさんだーだいおう'],
+ '四民平等':['身分制度の廃止','みぶんせいどのはいし'],'元寇':['蒙古襲来','もうこしゅうらい'],
+ '寺子屋':['てらこや'],'国学':['こくがく'],'踏絵':['踏み絵'],'刀狩':['刀狩り'],'鎖国':['さこく'],
+ '御成敗式目':['貞永式目','じょうえいしきもく'],'永仁の徳政令':['徳政令','とくせいれい'],
+ '兵農分離':['へいのうぶんり'],'島原・天草一揆':['島原の乱','しまばらのらん','島原・天草の乱','しまばらあまくさのらん'],
+ '打ちこわし':['打ち壊し','打壊し'],'年貢':['ねんぐ'],'尊王攘夷':['尊皇攘夷'],
+ '五箇条の御誓文':['五か条の御誓文','五カ条の御誓文','五箇条の誓文','ごかじょうのせいもん'],
+ '明治維新':['めいじいしん'],'帝国議会':['大日本帝国議会','だいにほんていこくぎかい'],
+ '日米和親条約':['神奈川条約','かながわじょうやく'],'日米修好通商条約':['安政の通商条約'],
+ '三・一独立運動':['三一独立運動','3・1独立運動','三一運動','さんいちうんどう'],
+ '五・一五事件':['五一五事件','5・15事件'],'二・二六事件':['二二六事件','2・26事件','ににろくじけん'],
+ '連合国軍総司令部':['GHQ','ジーエイチキュー','じーえいちきゅー'],'サンフランシスコ平和条約':['サンフランシスコ講和条約','さんふらんしすここうわじょうやく'],
+ '日ソ共同宣言':['日ソ国交回復'],'日本国憲法':['にほんこくけんぽう'],'三権分立':['さんけんぶんりつ'],
+ '公正取引委員会':['公取委','こうとりい'],'独占禁止法':['独禁法','どっきんほう'],
+ '議院内閣制':['ぎいんないかくせい'],'直接請求権':['ちょくせつせいきゅうけん'],
+ '内閣総理大臣':['首相','しゅしょう','総理大臣','そうりだいじん'],'安全保障理事会':['安保理','あんぽり','国連安全保障理事会','こくれんあんぜんほしょうりじかい'],
+ '通常国会':['常会','じょうかい'],'臨時国会':['臨時会','りんじかい'],'特別国会':['特別会','とくべつかい'],
+ '地方公共団体':['地方自治体','ちほうじちたい','自治体','じちたい'],'地方交付税交付金':['地方交付税','ちほうこうふぜい'],
+ '国民総所得':['GNI','ジーエヌアイ','じーえぬあい'],'国内総生産':['GDP','ジーディーピー','じーでぃーぴー'],
+ '製造物責任法':['PL法','ぴーえるほう','ピーエル法'],'企業の社会的責任':['CSR','シーエスアール','しーえすあーる'],
+ '国際連合':['国連','こくれん','UN'],'国際連盟':['国際聯盟'],'平和維持活動':['PKO','ピーケーオー','ぴーけーおー'],
+ '政府開発援助':['ODA','オーディーエー','おーでぃーえー'],'非政府組織':['NGO','エヌジーオー','えぬじーおー'],
+ '非営利組織':['NPO','エヌピーオー','えぬぴーおー'],'核拡散防止条約':['NPT','核兵器不拡散条約','かくへいきふかくさんじょうやく'],
+ '持続可能な開発目標':['SDGs','エスディージーズ','えすでぃーじーず'],'世界貿易機関':['WTO','ダブリューティーオー','だぶりゅーてぃーおー'],
+ '経済連携協定':['EPA','イーピーエー','いーぴーえー'],'ワークライフバランス':['ワーク・ライフ・バランス','仕事と生活の調和','しごととせいかつのちょうわ'],
+ '平等選挙':['びょうどうせんきょ'],'ヒマラヤ山脈':['ヒマラヤ','ひまらや'],'ロッキー山脈':['ロッキー','ろっきー'],'アルプス山脈':['アルプス','あるぷす'],
+ '関ヶ原の戦い':['関ケ原の戦い'],'五大湖':['五大湖'],'大塩平八郎の乱':['大塩の乱','おおしおのらん'],
+ 'アメリカ独立宣言':['独立宣言','どくりつせんげん'],'ベルサイユ条約':['ヴェルサイユ条約','ゔぇるさいゆじょうやく'],
+ 'アボリジニ':['アボリジニー','あぼりじにー'],'米の単作':['単作','たんさく'],'再生可能エネルギー':['再エネ','さいえね'],
+ 'フィヨルド':['フィヨールド','ふぃよーるど'],'バイオ燃料':['バイオマス燃料','ばいおますねんりょう']
+};
+// Japanese answer matching accepts the vocabulary word or reading, common names and abbreviations;
+// Latin answers are checked by the same kana graph, not by a single fixed romanization.
+function normalizeAnswer(v){return String(v||'').normalize('NFKC').toLowerCase().trim().replace(/[\s・･、。，．.,／/（）()]/g,'')}
+function toHira(v){return v.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))}
+function isKana(v){return /^[ぁ-ゖー]+$/.test(v)}
+function prepareAnswers(t){
+ const literal=new Set(),graphs=[t.g];for(const v of [t.word,t.kana,...(aliases[t.word]||[])]){
+  const n=toHira(normalizeAnswer(v));literal.add(n);
+  if(isKana(n)&&n!==t.kana){try{graphs.push(graph(n))}catch{}}
+ }
+ t.answerLiterals=literal;t.answerGraphs=graphs;
+}
+terms.forEach(prepareAnswers);
+function quizMatch(t,v){
+ const n=toHira(normalizeAnswer(v));
+ if(!n)return false;if(t.answerLiterals.has(n))return true;
+ if(!/^[a-z'\-]+$/.test(n))return false;
+ return t.answerGraphs.some(g=>matchPrefix(g,n)?.done||(n.endsWith('n')&&matchPrefix(g,n+'n')?.done));
+}
+const settings={subject:'all',topic:'all',duration:60,level:'normal',mode:'typing',hint:true,sound:false};
+const levelName={easy:'練習',normal:'標準',hard:'挑戦'};
+const modeName={typing:'用語タイピング',quiz:'クイズ × タイピング'};
+const sushiTypes=['tuna','salmon','egg','shrimp','roll','roe'];
+const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let state=null, frame=0, audio=null, reviewMode='miss', lastPool=null, lastReview=false;
+function selectGroup(id,key,callback){$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-value]');if(!b)return;for(const x of $(id).querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===b));settings[key]=key==='duration'?+b.dataset.value:b.dataset.value;callback?.()})}
+selectGroup('subjects','subject',()=>{rebuildTopic();updateSetup()});
+selectGroup('durations','duration',updateSetup);selectGroup('levels','level',updateSetup);selectGroup('modes','mode',updateSetup);
+$('topic').onchange=()=>{settings.topic=$('topic').value;updateSetup()};
+$('showHint').onchange=()=>{settings.hint=$('showHint').checked;updateSetup()};
+$('sound').onchange=()=>settings.sound=$('sound').checked;
+function poolForSetup(){return terms.filter(t=>(settings.subject==='all'||t.cat===settings.subject)&&(settings.topic==='all'||t.topic===settings.topic))}
+const topicOrder=['世界の自然・文化','世界の諸地域','日本の自然・人口','日本の諸地域・産業','世界の古代・中世','古代','中世','近世','世界の近現代','近現代','現代社会','人権と憲法','政治と司法','経済・国際社会'];
+function rebuildTopic(){
+ const ts=terms.filter(t=>settings.subject==='all'||t.cat===settings.subject);
+ const group=new Map();for(const t of ts)group.set(t.topic,(group.get(t.topic)||0)+1);
+ const options=[['all','すべての範囲（'+ts.length+'語）'],...topicOrder.filter(v=>group.has(v)).map(v=>[v,v+'（'+group.get(v)+'語）'])];
+ $('topic').replaceChildren(...options.map(([v,txt])=>{const o=document.createElement('option');o.value=v;o.textContent=txt;return o}));
+ settings.topic='all';$('topic').value='all';
+}
+function bestKey(s){return 'shakai-sushi-v2-'+[s.subject,s.topic,s.duration,s.level,s.mode].join('|')}
+function loadBest(s){try{return Number(localStorage.getItem(bestKey(s)))||0}catch{return 0}}
+function saveBest(s,v){try{localStorage.setItem(bestKey(s),String(v));return true}catch{return false}}
+function updateSetup(){
+ const pool=poolForSetup(),quiz=settings.mode==='quiz';$('totalCount').textContent='全 '+new Set(terms.map(t=>t.word)).size+' 用語 / '+terms.length+'問収録';
+ const n=loadBest(settings);$('bestLine').textContent=pool.length+' 問からランダムに出題'+(n?'　｜　自己ベスト '+n.toLocaleString('ja-JP')+'皿':'');
+ const sample=pool.find(t=>t.word==='輪作')||pool[Math.min(2,pool.length-1)]||terms[0];
+ $('previewMode').textContent=modeName[settings.mode];
+ $('sampleTag').textContent=sample.cat+' / '+sample.topic;
+ $('sampleWord').classList.toggle('sample-quiz',quiz);$('sampleWord').textContent=quiz?sample.hint:sample.word;
+ $('sampleReading').textContent=quiz?'この説明にあてはまる用語は？':sample.kana;
+ $('showHint').disabled=quiz;
+ const b=document.createElement('b');b.textContent=sample.roman.slice(0,Math.min(3,sample.roman.length));
+ if(quiz){$('sampleRoman').textContent='答えを入力…';$('how1').textContent='説明を読んで、答えを入力してEnter';$('sampleHint').textContent='答え・読み方は表示されません。'}
+ else{$('sampleRoman').replaceChildren(b,document.createTextNode(sample.roman.slice(3)));$('how1').textContent='表示された用語をローマ字で入力';$('sampleHint').textContent=settings.hint?sample.hint:''}
+}
+function shuffle(a){const out=a.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
+function screen(which){for(const id of ['setup','game','results'])$(id).classList.toggle('hidden',id!==which);window.scrollTo(0,0)}
+function replenish(){const s=state;while(s.queue.length<3){let deck=shuffle(s.pool);if(deck.length>1&&deck[0].id===(s.queue.at(-1)||s.current)?.id)[deck[0],deck[1]]=[deck[1],deck[0]];s.queue.push(...deck)}}
+function termSeconds(t,s){
+ if(s.level==='easy')return Infinity;
+ if(s.mode==='quiz')return s.level==='normal'?20:12;
+ return s.level==='normal'?Math.max(8,Math.min(22,4+t.roman.length*.75)):Math.max(4.5,Math.min(15,2.5+t.roman.length*.5))
+}
+function focusAnswer(){$('capture').focus({preventScroll:true})}
+function begin(pool=poolForSetup(),isReview=false){
+ if(!pool.length)return;
+ cancelAnimationFrame(frame);$('overlay').classList.add('hidden');lastPool=pool.slice();lastReview=isReview;
+ const cfg=isReview?{...settings,level:'easy',hint:true,mode:'typing'}:{...settings};
+ state={cfg,pool:pool.slice(),queue:[],current:null,input:'',rest:'',elapsed:0,termElapsed:0,last:performance.now(),playing:true,paused:false,score:0,cleared:0,correct:0,mistakes:0,skipped:0,wrongAnswers:0,quizAttempts:0,combo:0,bestCombo:0,termMistakes:0,history:[],reviewRun:isReview,hadTyping:false,feedbackUntil:0,finished:false,dishIndex:Math.floor(Math.random()*sushiTypes.length),termSerial:0};
+ const quiz=cfg.mode==='quiz';
+ if(cfg.sound)try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{})}catch{}
+ $('gameMode').textContent=(isReview?'復習':modeName[cfg.mode])+' · '+levelName[cfg.level];
+ $('gameRange').textContent=(isReview?pool.length+' 語の復習':(cfg.subject==='all'?'総合':cfg.subject)+' / '+(cfg.topic==='all'?'全範囲':cfg.topic))+' / '+cfg.duration+'秒';
+ $('boardMode').textContent=quiz?'問題に答えよう':'用語を入力しよう';
+ $('activeCard').classList.toggle('quiz',quiz);$('upcoming').classList.toggle('hidden',quiz);
+ $('submitAnswer').classList.toggle('hidden',!quiz);$('passAnswer').classList.toggle('hidden',!quiz);
+ $('capture').placeholder=quiz?'答えを入力してEnter（ローマ字・日本語）':'ここに半角英数で入力';
+ $('keyTip').textContent=quiz?'答えはローマ字・ひらがな・カタカナ・漢字で入力できます。':'例：し = shi / si　・　ち = chi / ti　・　つ = tsu / tu';
+ $('enterTip').textContent=quiz?'Enter：回答　空欄でEnter：パス':'Enter：パス';
+ $('accuracyLabel').textContent=quiz?'問題正答率':'入力正確率';
+ $('feedback').classList.remove('err');$('feedback').textContent='正解すると1皿獲得！';
+ screen('game');nextTerm();renderHUD();focusAnswer();frame=requestAnimationFrame(tick)
+}
+function nextTerm(){
+ const s=state,quiz=s.cfg.mode==='quiz';replenish();s.current=s.queue.shift();replenish();s.input='';s.rest=s.current.roman;s.termElapsed=0;s.termLimit=termSeconds(s.current,s.cfg);s.termMistakes=0;s.hadTyping=false;s.termSerial++;s.last=performance.now();$('capture').value='';
+ $('activeCard').classList.remove('bad');$('termTag').textContent=s.current.cat+' / '+s.current.topic;
+ $('word').textContent=quiz?s.current.hint:s.current.word;$('reading').textContent=quiz?'この説明にあてはまる用語は？':s.current.kana;$('hint').textContent=!quiz&&s.cfg.hint?s.current.hint:'';
+ // No next-answer text is inserted in quiz mode.
+ $('nextWord').textContent=quiz?'':s.queue[0].word;$('nextRead').textContent=quiz?'':s.queue[0].kana;$('nextWord2').textContent=quiz?'':s.queue[1].word;$('nextRead2').textContent=quiz?'':s.queue[1].kana;
+ $('sushiDish').className='dish '+sushiTypes[s.dishIndex++%sushiTypes.length];
+ $('wordbarWrap').classList.toggle('hidden',!Number.isFinite(s.termLimit));renderRoman();renderTime()
+}
+function renderRoman(){
+ const s=state;if(s.cfg.mode==='quiz'){$('roman').replaceChildren();return}
+ const nodes=[];const typed=document.createElement('span');typed.className='typed';typed.textContent=s.input;nodes.push(typed);
+ if(s.rest){const first=document.createElement('span');first.className='nextchar';first.textContent=s.rest[0];nodes.push(first);const remain=document.createElement('span');remain.className='remaining';remain.textContent=s.rest.slice(1);nodes.push(remain)}
+ $('roman').replaceChildren(...nodes);
+}
+function beep(kind){
+ if(!state?.cfg.sound||!audio||audio.state!=='running')return;
+ try{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=kind==='good'?720:kind==='bad'?190:450;g.gain.setValueAtTime(.055,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.1);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.11)}catch{}
+}
+function feedback(msg,error=false){$('feedback').textContent=msg;$('feedback').classList.toggle('err',error);state.feedbackUntil=performance.now()+(error?3000:1300)}
+function accValue(s){
+ if(s.cfg.mode==='quiz'){const total=s.cleared+s.wrongAnswers+s.skipped;return total?100*s.cleared/total:null}
+ const total=s.correct+s.mistakes;return total?100*s.correct/total:null
+}
+function renderHUD(){
+ const s=state;$('score').textContent=s.cleared.toLocaleString('ja-JP');$('cleared').textContent=s.skipped+s.wrongAnswers;
+ const acc=accValue(s);$('accuracy').textContent=acc===null?'—':acc.toFixed(0);
+ $('combo').textContent='連続正解 '+s.combo;
+ $('speed').textContent=s.elapsed>1?(s.cfg.mode==='quiz'?'正解 / 分：'+(s.cleared*60/s.elapsed).toFixed(1):'正しいキー入力 / 分：'+Math.round(s.correct*60/s.elapsed)):'';
+ $('miniStack').replaceChildren(...Array.from({length:Math.min(5,s.cleared)},()=>document.createElement('i')));
+}
+function renderTime(){
+ const s=state;const rem=Math.max(0,s.cfg.duration-s.elapsed);$('left').textContent=Math.ceil(rem);$('timebar').style.width=(rem/s.cfg.duration*100)+'%';$('timeStat').classList.toggle('urgent',rem<=10);
+ const timed=Number.isFinite(s.termLimit);
+ const progress=timed?Math.min(1,s.termElapsed/s.termLimit):Math.min(.86,s.termElapsed/12);
+ if(timed){const rt=Math.max(0,s.termLimit-s.termElapsed);$('termTime').textContent='通過まで '+rt.toFixed(1)+'秒';$('wordbar').style.width=(1-progress)*100+'%';$('wordbar').style.background=rt<2?'#df726c':'#bf7652'}else $('termTime').textContent='お皿ごとの制限なし';
+ // Plate center travels from outside the left entry to beyond the right exit.
+ $('movingPlate').style.left=(reduced?50:4+102*progress)+'%';
+ $('beltRollers').style.backgroundPositionX=(reduced?0:s.elapsed*45)+'px';
+}
+function advanceTime(now){
+ const s=state;const dt=Math.max(0,(now-s.last)/1000);s.last=now;s.elapsed+=dt;s.termElapsed+=dt;
+ if(s.elapsed>=s.cfg.duration){s.elapsed=s.cfg.duration;endGame(true);return false}
+ if(s.termElapsed>=s.termLimit){skip('時間切れ');return false}
+ return true
+}
+function tick(now){
+ const s=state;if(!s||!s.playing||s.paused)return;
+ advanceTime(now);if(!s.playing)return;
+ renderTime();if(s.feedbackUntil&&now>s.feedbackUntil){$('feedback').textContent='';s.feedbackUntil=0}
+ frame=requestAnimationFrame(tick)
+}
+function log(status){const s=state;s.history.push({term:s.current,status,mistakes:s.termMistakes,input:s.input,mode:s.cfg.mode})}
+function complete(){
+ const s=state;s.cleared++;s.score=s.cleared;
+ if(s.termMistakes===0){s.combo++;s.bestCombo=Math.max(s.bestCombo,s.combo)}else s.combo=0;
+ log('正解');beep('good');feedback('＋1皿！　'+s.current.word+(s.combo>1?'　'+s.combo+'連続正解！':''));renderHUD();nextTerm();
+ const a=$('activeCard');a.classList.remove('good');void a.offsetWidth;a.classList.add('good');
+}
+function skip(reason){
+ const s=state;if(!s?.playing)return;
+ if(s.cfg.mode==='quiz'){s.input=$('capture').value;s.hadTyping=!!s.input.trim()}
+ s.skipped++;s.combo=0;log(reason);beep('bad');feedback(reason+'：正解は '+s.current.word,true);nextTerm();renderHUD();
+}
+function submitQuiz(){
+ const s=state;if(!s?.playing||s.paused||s.cfg.mode!=='quiz')return;
+ // If this plate has just expired, don't apply the input to the new plate.
+ if(!advanceTime(performance.now()))return;
+ const answer=$('capture').value.trim();
+ if(!answer){skip('パス');focusAnswer();return}
+ s.input=answer;s.hadTyping=true;s.quizAttempts++;
+ if(quizMatch(s.current,answer))complete();
+ else{s.wrongAnswers++;s.termMistakes=1;s.combo=0;log('不正解');beep('bad');feedback('不正解：正解は '+s.current.word+'（'+s.current.kana+'）',true);nextTerm();renderHUD()}
+ focusAnswer()
+}
+let flashTimer=0;
+function typeChar(ch){
+ const s=state;if(!s?.playing||s.paused||s.cfg.mode!=='typing')return;
+ if(!advanceTime(performance.now()))return;
+ ch=ch.toLowerCase();if(!/^[a-z'\-]$/.test(ch))return;
+ s.hadTyping=true;
+ const m=matchPrefix(s.current.g,s.input+ch);
+ if(!m){s.mistakes++;s.termMistakes++;s.combo=0;beep('bad');feedback('ミス！　次の文字を確認',true);$('activeCard').classList.add('bad');clearTimeout(flashTimer);flashTimer=setTimeout(()=>$('activeCard').classList.remove('bad'),160);renderHUD();return}
+ s.correct++;s.input+=ch;s.rest=m.rest;beep('key');renderRoman();if(m.done)complete();renderHUD();
+}
+function activeInput(e){
+ if(!state?.playing||state.paused)return;
+ if(e.isComposing||e.keyCode===229)return;
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='Escape'){e.preventDefault();pauseGame();return}
+ if(state.cfg.mode==='quiz'){
+  if(e.key==='Enter'&&e.target===$('capture')){e.preventDefault();if(!e.repeat)submitQuiz()}
+  return
+ }
+ if(e.key==='Enter'){e.preventDefault();if(!e.repeat&&advanceTime(performance.now()))skip('パス');return}
+ if(e.key.length===1&&/^[a-zA-Z'\-]$/.test(e.key)){e.preventDefault();typeChar(e.key)}
+}
+document.addEventListener('keydown',e=>{if(e.target.closest?.('button,select')&&e.key!=='Escape')return;activeInput(e)});
+$('capture').addEventListener('input',e=>{
+ if(!state?.playing||state.paused)return;
+ if(state.cfg.mode==='quiz'){state.input=e.target.value;state.hadTyping=!!e.target.value.trim();return}
+ if(e.isComposing)return;
+ const val=e.target.value,serial=state.termSerial;e.target.value='';for(const c of val){if(state.termSerial!==serial)break;typeChar(c)}
+});
+$('capture').addEventListener('compositionend',e=>{if(state?.playing&&state.cfg.mode==='typing'){e.target.value='';feedback('IMEを半角英数に切り替えてください',true)}});
+$('capture').addEventListener('paste',e=>e.preventDefault());
+$('submitAnswer').onclick=submitQuiz;
+$('passAnswer').onclick=()=>{if(state?.playing&&!state.paused&&advanceTime(performance.now())){skip('パス');focusAnswer()}};
+$('movingPlate').onclick=focusAnswer;
+function pauseGame(wasQuit=false){
+ const s=state;if(!s?.playing||s.paused)return;
+ if(!advanceTime(performance.now())&&!s.playing)return;
+ s.paused=true;cancelAnimationFrame(frame);$('dialogTitle').textContent=wasQuit?'ここで終了しますか？':'一時停止中';$('dialogText').textContent=wasQuit?'途中までの結果を確認できます。':'レーンとタイマーを停止しました。';
+ $('overlay').classList.remove('hidden');$('resume').focus()
+}
+function resumeGame(){
+ if(!state?.playing||!state.paused)return;state.paused=false;state.last=performance.now();$('overlay').classList.add('hidden');focusAnswer();frame=requestAnimationFrame(tick)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state?.playing&&!state.paused)pauseGame()});
+function endGame(timedOut=false){
+ const s=state;if(!s||s.finished)return;s.finished=true;s.playing=false;s.paused=false;cancelAnimationFrame(frame);$('overlay').classList.add('hidden');
+ if(s.current){if(s.cfg.mode==='quiz')s.input=$('capture').value;if(s.hadTyping||timedOut)log(timedOut?'未完了':'途中終了')}
+ const quiz=s.cfg.mode==='quiz',a=accValue(s),acc=a===null?'—':a.toFixed(1)+'%';
+ const speed=s.elapsed>0?(quiz?(s.cleared*60/s.elapsed).toFixed(1):Math.round(s.correct*60/s.elapsed)):0;
+ $('finalScore').textContent=s.cleared.toLocaleString('ja-JP');$('finalCleared').textContent=(s.skipped+s.wrongAnswers)+'皿';$('finalAccuracy').textContent=acc;$('finalSpeed').textContent=speed;$('finalCombo').textContent=s.bestCombo;$('finalMistakes').textContent=quiz?s.wrongAnswers:s.mistakes;$('finalSkipped').textContent=s.skipped;
+ $('finalAccLabel').textContent=quiz?'問題正答率':'入力正確率';$('finalSpeedLabel').textContent=quiz?'正解した皿 / 分':'正しいキー入力 / 分';$('finalMistakesLabel').textContent=quiz?'不正解':'入力ミス';
+ $('resultPlates').replaceChildren(...Array.from({length:Math.min(30,s.cleared)},()=>document.createElement('i')));
+ $('resultDesc').textContent=(s.reviewRun?'復習':modeName[s.cfg.mode])+' / '+(s.cfg.subject==='all'?'総合':s.cfg.subject)+' / '+levelName[s.cfg.level]+' / '+(s.cfg.topic==='all'?'全範囲':s.cfg.topic)+' / '+Math.floor(s.elapsed)+'秒';
+ const best=loadBest(s.cfg);let record='';
+ if(s.reviewRun){record='復習は自己ベストの記録対象外です。'}else if(!timedOut){record='途中終了のため、自己ベストは更新されません。'}else if(s.cleared>best){record=saveBest(s.cfg,s.cleared)?'自己ベスト更新！':'新記録！ この環境では記録を保存できません。'}else record='自己ベスト：'+best.toLocaleString('ja-JP')+'皿';
+ $('resultMessage').textContent=s.cleared===0?'次は1皿の獲得を目指そう。':s.mistakes===0&&s.skipped===0&&s.wrongAnswers===0?'すばらしい！ 見逃しもミスもありません。':'復習して、さらにお皿を集めよう。';
+ $('recordNote').textContent=record;reviewMode='miss';renderReview();screen('results')
+}
+function needsReview(h){return h.status!=='正解'||h.mistakes>0}
+function reviewTerms(){return [...new Map(state.history.filter(needsReview).map(h=>[h.term.id,h.term])).values()]}
+function renderReview(){
+ $('reviewMiss').setAttribute('aria-pressed',String(reviewMode==='miss'));$('reviewAll').setAttribute('aria-pressed',String(reviewMode==='all'));
+ const entries=reviewMode==='miss'?state.history.filter(needsReview):state.history;
+ const nodes=entries.map(h=>{const div=document.createElement('div');div.className='review-item';const content=document.createElement('div'),title=document.createElement('strong'),r=document.createElement('small'),hint=document.createElement('small'),tag=document.createElement('span');title.textContent=h.term.word;r.textContent=h.term.kana+' · '+h.term.cat;hint.textContent=h.term.hint;content.append(title,r,hint);
+ if(h.mode==='quiz'&&h.status!=='正解'&&h.input){const answer=document.createElement('small');answer.textContent='あなたの回答：'+h.input;content.append(answer)}
+ tag.className='pill '+(needsReview(h)?'danger':'ok');tag.textContent=h.status==='正解'&&h.mistakes?'ミス '+h.mistakes+'回':h.status;div.append(content,tag);return div});
+ if(!nodes.length){const p=document.createElement('p');p.className='empty';p.textContent=reviewMode==='miss'?'要復習の用語はありません。':'出題履歴はありません。';nodes.push(p)}
+ $('review').replaceChildren(...nodes);$('reviewPlay').disabled=reviewTerms().length===0;
+}
+$('start').onclick=()=>begin();$('retry').onclick=()=>begin(lastPool,lastReview);$('home').onclick=()=>{$('overlay').classList.add('hidden');screen('setup');updateSetup()};$('quit').onclick=()=>pauseGame(true);$('pause').onclick=()=>pauseGame();$('resume').onclick=resumeGame;$('finish').onclick=()=>endGame(false);$('abandon').onclick=()=>{state.playing=false;cancelAnimationFrame(frame);$('overlay').classList.add('hidden');screen('setup');updateSetup()};
+$('reviewMiss').onclick=()=>{reviewMode='miss';renderReview()};$('reviewAll').onclick=()=>{reviewMode='all';renderReview()};$('reviewPlay').onclick=()=>begin(reviewTerms(),true);
+rebuildTopic();updateSetup();
+</script>
+</body>
+</html>
