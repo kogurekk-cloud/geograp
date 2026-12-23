@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>明治生まれを探せ！文明開化ドボン</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Shippori Mincho & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#f7f1e3',
+            paperDark: '#ebe0c9',
+            navy: '#1a2a44',
+            navyHover: '#111d30',
+            brick: '#8b1e24',
+            brickHover: '#6b151a',
+            gold: '#b8860b',
+            goldLight: '#e6c567',
+            ink: '#241e18',
+            meijiGreen: '#1e6b4f',
+          },
+          fontFamily: {
+            serif: ['"Shippori Mincho"', 'serif'],
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 明治レトロモダン・新聞紙風の背景質感 */
+    body {
+      background-color: #f7f1e3;
+      background-image:
+        radial-gradient(#d6c8ad 0.85px, transparent 0.85px),
+        radial-gradient(#d6c8ad 0.85px, #f7f1e3 0.85px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: #241e18;
+    }
+
+    /* 二重枠のレトロパネル */
+    .retro-panel {
+      background: rgba(255, 253, 248, 0.97);
+      border: 3px solid #1a2a44;
+      box-shadow: 0 8px 24px rgba(26, 42, 68, 0.14), inset 0 0 0 3px #f7f1e3, inset 0 0 0 5px #b8860b;
+    }
+
+    /* 飾り罫線 */
+    .ornament-line {
+      height: 2px;
+      background: linear-gradient(to right, transparent, #b8860b, #8b1e24, #b8860b, transparent);
+    }
+
+    /* 丸枠のレトロ風イラストバッジ */
+    .illust-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      border: 2.5px solid #b8860b;
+      background: radial-gradient(circle at 35% 30%, #ffffff, #f2e8d0);
+      box-shadow: inset 0 2px 5px rgba(26, 42, 68, 0.12), 0 4px 10px rgba(26, 42, 68, 0.12);
+    }
+
+    /* カードのホバー・タップ演出 */
+    .dobon-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .dobon-card:not(.revealed):hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 22px rgba(26, 42, 68, 0.2);
+    }
+    .dobon-card:not(.revealed):active {
+      transform: scale(0.97);
+    }
+
+    /* アニメーション */
+    @keyframes popIn {
+      0% { transform: scale(0.88); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    @keyframes revealFlip {
+      0% { transform: scale(0.94); opacity: 0.65; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-reveal {
+      animation: revealFlip 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- 上部装飾バー -->
+  <div class="h-2 w-full bg-gradient-to-r from-navy via-brick to-gold"></div>
+
+  <!-- メインコンテナ -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-5 sm:py-8">
+
+    <!-- ==================== ヘッダー・ステータスバー ==================== -->
+    <header class="retro-panel rounded-2xl p-5 sm:p-6 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- タイトル -->
+        <div class="text-center lg:text-left">
+          <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-navy text-paper text-xs font-medium tracking-widest mb-2">
+            <span>✦</span><span>明治レトロモダン・歴史学習ゲーム</span><span>✦</span>
+          </div>
+          <h1 class="font-serif font-extrabold text-2xl sm:text-4xl text-brick tracking-tight leading-tight">
+            明治生まれを探せ！<span class="text-navy">文明開化ドボン</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-ink/80 mt-1.5">
+            好きなカードを選んでめくり、<strong>「明治生まれ」</strong>だけを見つけよう！（江戸以前・大正以降はドボン減点）
+          </p>
+        </div>
+
+        <!-- スコア・進捗・リセットボタン -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-end gap-3">
+          <div class="bg-navy text-paper px-4 py-2.5 rounded-xl shadow-md text-center min-w-[115px] border border-gold/40">
+            <div class="text-[11px] text-paperDark tracking-wider">総合スコア</div>
+            <div class="font-serif font-extrabold text-2xl sm:text-3xl text-goldLight leading-none mt-1">
+              <span id="total-score">0</span><span class="text-sm text-paper ml-0.5">点</span>
+            </div>
+          </div>
+
+          <div class="bg-paperDark border-2 border-gold/70 px-4 py-2.5 rounded-xl text-center min-w-[130px]">
+            <div class="text-[11px] text-ink/75 font-bold tracking-wider">全明治カード発見</div>
+            <div class="font-serif font-extrabold text-xl sm:text-2xl text-meijiGreen leading-none mt-1">
+              <span id="total-found">0</span><span class="text-sm text-ink/60"> / <span id="total-meiji-all">19</span></span>
+            </div>
+          </div>
+
+          <button id="btn-open-reset" type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border-2 border-brick text-brick bg-white hover:bg-brick hover:text-white transition text-xs sm:text-sm font-bold shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            最初からやり直す
+          </button>
+        </div>
+      </div>
+
+      <div class="ornament-line w-full my-4"></div>
+
+      <!-- 4ジャンル切り替えタブ -->
+      <nav id="genre-tabs" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5" aria-label="ジャンル選択">
+        <!-- JSで生成 -->
+      </nav>
+    </header>
+
+    <!-- ==================== ジャンル情報・進捗バー ==================== -->
+    <section class="bg-white/95 border-2 border-navy/20 rounded-2xl p-4 sm:p-5 mb-5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 id="current-genre-title" class="font-serif font-extrabold text-xl sm:text-2xl text-navy flex items-center gap-2">
+            <!-- JSで設定 -->
+          </h2>
+          <p id="current-genre-desc" class="text-xs sm:text-sm text-ink/75 mt-0.5">
+            <!-- JSで設定 -->
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-bold">
+          <span class="px-3 py-1.5 rounded-lg bg-meijiGreen/15 text-meijiGreen border border-meijiGreen/40">
+            残り明治カード：<span id="genre-remaining" class="text-base">5</span>枚
+          </span>
+          <span class="px-3 py-1.5 rounded-lg bg-paperDark text-ink border border-gold/60">
+            発見数：<span id="genre-found">0</span> / <span id="genre-meiji-total">5</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 配点凡例 -->
+      <div class="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t border-paperDark text-xs text-ink/80">
+        <span class="font-bold text-navy mr-1">【難易度・配点】</span>
+        <span class="px-2 py-0.5 rounded bg-paperDark border border-gold/50">★1：±10点</span>
+        <span class="px-2 py-0.5 rounded bg-paperDark border border-gold/50">★2：±20点</span>
+        <span class="px-2 py-0.5 rounded bg-paperDark border border-gold/50">★3：±30点</span>
+        <span class="ml-auto text-[11px] text-ink/60">※めくり済みのカードはクリックで解説を再確認できます</span>
+      </div>
+    </section>
+
+    <!-- ==================== クリア祝福バナー ==================== -->
+    <div id="genre-clear-banner" class="hidden mb-5 rounded-2xl bg-gradient-to-r from-meijiGreen via-emerald-800 to-navy text-white p-4 sm:p-5 shadow-lg border-2 border-gold animate-pop">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <div>
+          <div class="font-serif font-extrabold text-lg sm:text-xl text-goldLight">
+            🎉 祝！このジャンルの「明治生まれ」をすべて見つけました！
+          </div>
+          <p class="text-xs sm:text-sm text-paper/90 mt-1">
+            お見事です！残りのドボンカードもめくって時代区分や解説を確認できます（ドボンカードは減点されます）。
+          </p>
+        </div>
+        <button id="btn-next-genre" type="button"
+          class="px-5 py-2.5 rounded-xl bg-gold hover:bg-yellow-600 text-navy font-serif font-bold text-sm shadow transition whitespace-nowrap">
+          次のジャンルへ →
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== カード一覧グリッド（各11枚） ==================== -->
+    <section id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+      <!-- JSで11枚のカードをシャッフル描画 -->
+    </section>
+
+  </main>
+
+  <!-- ==================== 解説モーダル ==================== -->
+  <div id="explanation-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]">
+    <div id="explanation-modal-card" class="retro-panel rounded-2xl max-w-md w-full p-6 sm:p-7 text-center relative">
+      <!-- 大きな丸枠イラストバッジ -->
+      <div class="flex justify-center mb-3">
+        <div id="modal-emoji" class="illust-badge w-24 h-24 text-5xl">
+          🚂
+        </div>
+      </div>
+
+      <!-- 判定バッジ -->
+      <div id="modal-badge" class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full font-serif font-extrabold text-base sm:text-lg text-white shadow mb-2">
+        明治生まれ！
+      </div>
+
+      <!-- 得点変動 -->
+      <div id="modal-score-delta" class="font-serif font-extrabold text-3xl sm:text-4xl mb-1">
+        +20点
+      </div>
+
+      <!-- 道具・文化名 -->
+      <h3 id="modal-item-name" class="font-serif font-extrabold text-2xl sm:text-3xl text-ink my-2">
+        人力車
+      </h3>
+
+      <!-- 時代区分＆難易度 -->
+      <div class="flex flex-wrap items-center justify-center gap-2 my-3 text-xs sm:text-sm font-bold">
+        <span class="px-3 py-1 rounded-md bg-navy text-paper">
+          時代区分：<span id="modal-era" class="text-goldLight">明治</span>
+        </span>
+        <span class="px-3 py-1 rounded-md bg-paperDark border border-gold text-ink">
+          難易度：<span id="modal-stars" class="text-gold">★☆☆</span>
+        </span>
+      </div>
+
+      <!-- 解説 -->
+      <div class="bg-paper rounded-xl p-4 border border-gold/60 text-left my-4">
+        <div class="text-xs font-bold text-brick mb-1 tracking-wider">【解説】</div>
+        <p id="modal-explanation" class="text-sm sm:text-base text-ink leading-relaxed">
+          解説文がここに入ります。
+        </p>
+      </div>
+
+      <button id="btn-close-modal" type="button"
+        class="w-full py-3 rounded-xl bg-navy hover:bg-navyHover text-white font-serif font-bold text-base shadow-md transition">
+        閉じる
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== リセット確認モーダル ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]">
+    <div class="retro-panel rounded-2xl max-w-sm w-full p-6 text-center animate-pop">
+      <h3 class="font-serif font-bold text-xl text-brick mb-3">最初からやり直す</h3>
+      <p class="text-sm text-ink/85 leading-relaxed mb-6">
+        現在の総合スコアと、すべてのカードのめくり状態・シャッフル順をリセットして最初から遊びますか？
+      </p>
+      <div class="flex gap-3">
+        <button id="btn-cancel-reset" type="button"
+          class="flex-1 px-4 py-2.5 rounded-xl bg-paperDark hover:bg-gray-300 text-ink font-medium text-sm transition">
+          キャンセル
+        </button>
+        <button id="btn-confirm-reset" type="button"
+          class="flex-1 px-4 py-2.5 rounded-xl bg-brick hover:bg-brickHover text-white font-bold text-sm transition">
+          リセットする
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- フッター -->
+  <footer class="text-center py-4 text-xs text-ink/60">
+    明治生まれを探せ！文明開化ドボン（全4ジャンル・44枚収録・自動保存対応）
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 全4ジャンル・合計44個の収録データ（イラスト絵文字付き）
+    // =========================================================================
+    const GENRES = [
+      {
+        id: 'transport',
+        title: '1. 乗り物・交通',
+        icon: '🚂',
+        description: '人力車や蒸気機関車など、移動手段の進化を見極めよう。',
+        items: [
+          { id: 't1', name: '人力車', era: '明治', difficulty: 1, emoji: '🛞', explanation: '1869年（明治2年）に日本橋で考案。文明開化の代表格。' },
+          { id: 't2', name: '蒸気機関車（陸蒸気）', era: '明治', difficulty: 1, emoji: '🚂', explanation: '1872年（明治5年）に新橋〜横浜間で開業。' },
+          { id: 't3', name: '路面電車（チンチン電車）', era: '明治', difficulty: 2, emoji: '🚊', explanation: '1895年（明治28年）に京都で日本初の営業運転。' },
+          { id: 't4', name: '自転車（ダルマ自転車など）', era: '明治', difficulty: 2, emoji: '🚲', explanation: '明治初期に輸入され普及。明治中期には国産化も。' },
+          { id: 't5', name: '乗り合いバス（自動車）', era: '明治', difficulty: 3, emoji: '🚌', explanation: '【意外！】大正っぽいですが、日本初は1903年（明治36年）に京都で運行開始。' },
+          { id: 't6', name: '駕籠（かご）', era: '江戸以前', difficulty: 1, emoji: '🧺', explanation: '江戸時代までの代表的な乗り物。人力車の登場で衰退。' },
+          { id: 't7', name: '屋形船', era: '江戸以前', difficulty: 2, emoji: '⛵', explanation: '江戸時代から庶民や大名の舟遊びとして人気。' },
+          { id: 't8', name: '牛車（ぎっしゃ）', era: '江戸以前', difficulty: 1, emoji: '🐂', explanation: '平安時代から貴族が使っていた乗り物。' },
+          { id: 't9', name: '地下鉄', era: '大正以降', difficulty: 2, emoji: '🚇', explanation: '日本初（銀座線）は1927年（昭和2年）開業。' },
+          { id: 't10', name: 'タクシー（メーター付き）', era: '大正以降', difficulty: 3, emoji: '🚕', explanation: '【意外！】明治っぽいですが、1912年（大正元年）に営業開始。' },
+          { id: 't11', name: 'モノレール', era: '大正以降', difficulty: 1, emoji: '🚝', explanation: '日本初の常設モノレールは1957年（昭和32年）。' },
+        ]
+      },
+      {
+        id: 'food',
+        title: '2. 食文化',
+        icon: '🍛',
+        description: '牛鍋や洋食、和の定番まで食卓の歴史に挑もう。',
+        items: [
+          { id: 'f1', name: '牛鍋（すき焼き）', era: '明治', difficulty: 1, emoji: '🍲', explanation: '肉食解禁とともに爆発的に流行した明治の名物。' },
+          { id: 'f2', name: 'あんぱん', era: '明治', difficulty: 2, emoji: '🍞', explanation: '1874年（明治7年）に木村屋が考案。和と洋の融合。' },
+          { id: 'f3', name: 'カレーライス', era: '明治', difficulty: 2, emoji: '🍛', explanation: '明治時代にイギリス経由で伝わり、日本風にアレンジされた。' },
+          { id: 'f4', name: 'オムライス', era: '明治', difficulty: 3, emoji: '🍳', explanation: '【意外！】昭和のイメージが強いですが、1900年（明治33年）に東京の煉瓦亭で原型が誕生。' },
+          { id: 'f5', name: '天ぷら', era: '江戸以前', difficulty: 1, emoji: '🍤', explanation: '江戸の屋台料理として江戸時代に広く親しまれた。' },
+          { id: 'f6', name: '握り寿司', era: '江戸以前', difficulty: 1, emoji: '🍣', explanation: '江戸時代後期に屋台で生まれたファストフード。' },
+          { id: 'f7', name: 'カステラ', era: '江戸以前', difficulty: 3, emoji: '🍰', explanation: '【意外！】明治の洋菓子かと思いきや、安土桃山〜江戸時代にポルトガルから伝来。' },
+          { id: 'f8', name: '蕎麦（そば）', era: '江戸以前', difficulty: 1, emoji: '🥢', explanation: '江戸の庶民に愛された定番の麺類。' },
+          { id: 'f9', name: 'インスタントラーメン', era: '大正以降', difficulty: 1, emoji: '🍜', explanation: '1958年（昭和33年）にチキンラーメンが発売。' },
+          { id: 'f10', name: 'カルピス', era: '大正以降', difficulty: 3, emoji: '🥛', explanation: '【意外！】1919年（大正8年）発売。明治と間違いやすい難問。' },
+          { id: 'f11', name: 'ナポリタン', era: '大正以降', difficulty: 3, emoji: '🍝', explanation: '戦後（昭和20年代）に横浜のホテルニューグランドで考案。' },
+        ]
+      },
+      {
+        id: 'living',
+        title: '3. 生活用品・建物',
+        icon: '🏮',
+        description: 'ガス灯や赤レンガなど、暮らしを変えた道具を探そう。',
+        items: [
+          { id: 'l1', name: 'ガス灯', era: '明治', difficulty: 1, emoji: '🏮', explanation: '1872年（明治5年）に横浜で点灯。夜の街を明るくした。' },
+          { id: 'l2', name: '赤レンガの建物', era: '明治', difficulty: 1, emoji: '🧱', explanation: '銀座の煉瓦街など、西洋風の街並みの象徴。' },
+          { id: 'l3', name: '電話', era: '明治', difficulty: 2, emoji: '☎️', explanation: '1890年（明治23年）に東京〜横浜間でサービス開始。' },
+          { id: 'l4', name: 'ランドセル', era: '明治', difficulty: 3, emoji: '🎒', explanation: '【意外！】1887年（明治20年）に伊藤博文が大正天皇の入学祝いに献上したのが始まり。' },
+          { id: 'l5', name: '蚊取り線香', era: '明治', difficulty: 3, emoji: '🌀', explanation: '【意外！】明治18年〜23年頃に金鳥（大日本除虫菊）が発明。' },
+          { id: 'l6', name: '行灯（あんどん）', era: '江戸以前', difficulty: 1, emoji: '🕯️', explanation: '油皿に火を灯す、江戸時代の代表的な照明器具。' },
+          { id: 'l7', name: '算盤（そろばん）', era: '江戸以前', difficulty: 1, emoji: '🧮', explanation: '室町時代に伝来し、江戸時代の寺子屋で広く普及。' },
+          { id: 'l8', name: '畳（たたみ）', era: '江戸以前', difficulty: 1, emoji: '🟩', explanation: '奈良〜平安時代からあり、江戸時代に庶民の家にも広がった。' },
+          { id: 'l9', name: '電気洗濯機', era: '大正以降', difficulty: 2, emoji: '🧺', explanation: '日本での発売は1930年（昭和5年）頃から。' },
+          { id: 'l10', name: '電気炊飯器', era: '大正以降', difficulty: 1, emoji: '🍚', explanation: '自動式の発売は1955年（昭和30年）。' },
+          { id: 'l11', name: 'シャープペンシル', era: '大正以降', difficulty: 3, emoji: '✏️', explanation: '【意外！】1915年（大正4年）に早川徳次（シャープ創業者）が「早川式繰出鉛筆」として発明。' },
+        ]
+      },
+      {
+        id: 'culture',
+        title: '4. 情報・娯楽・服装',
+        icon: '📰',
+        description: '新聞・郵便から髪型・服装まで文化の変化をチェック。',
+        items: [
+          { id: 'c1', name: 'ざんぎり頭', era: '明治', difficulty: 1, emoji: '💈', explanation: '散髪脱刀令（1871年）の後に広まった洋風の髪型。' },
+          { id: 'c2', name: 'コウモリ傘（洋傘）', era: '明治', difficulty: 2, emoji: '☂️', explanation: '江戸までの和傘に代わり、明治時代に広く普及。' },
+          { id: 'c3', name: '日刊新聞', era: '明治', difficulty: 2, emoji: '📰', explanation: '日本初の日刊紙『横浜毎日新聞』は明治3年（1870年）創刊。' },
+          { id: 'c4', name: '郵便ポスト', era: '明治', difficulty: 1, emoji: '📮', explanation: '1871年（明治4年）の郵便制度発足とともに設置。' },
+          { id: 'c5', name: '学生服（学ラン）', era: '明治', difficulty: 2, emoji: '🧥', explanation: '1886年（明治19年）に帝国大学（現・東大）で制定されたのが始まり。' },
+          { id: 'c6', name: '浮世絵', era: '江戸以前', difficulty: 1, emoji: '🌊', explanation: '江戸時代を代表する庶民の美術・娯楽。' },
+          { id: 'c7', name: '歌舞伎', era: '江戸以前', difficulty: 1, emoji: '🎭', explanation: '江戸時代に発展した伝統芸能。' },
+          { id: 'c8', name: '鉛筆', era: '江戸以前', difficulty: 3, emoji: '📝', explanation: '【意外！】明治の文房具かと思いきや、徳川家康が使っていた記録があるほど古い。' },
+          { id: 'c9', name: '和傘（番傘・蛇の目傘）', era: '江戸以前', difficulty: 2, emoji: '🌂', explanation: '江戸時代から雨具として親しまれてきた。' },
+          { id: 'c10', name: 'ラジオ放送', era: '大正以降', difficulty: 2, emoji: '📻', explanation: '日本での放送開始は1925年（大正14年）。' },
+          { id: 'c11', name: 'テレビ放送', era: '大正以降', difficulty: 1, emoji: '📺', explanation: '日本での放送開始は1953年（昭和28年）。' },
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 状態管理・localStorage 自動保存
+    // =========================================================================
+    const STORAGE_KEY = 'bunmeikaika_dobon_state_v2';
+
+    function shuffleIds(items) {
+      const arr = items.map(item => item.id);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function createDefaultState() {
+      const orders = {};
+      GENRES.forEach(g => {
+        orders[g.id] = shuffleIds(g.items);
+      });
+      return {
+        totalScore: 0,
+        activeGenreId: GENRES[0].id,
+        revealedIds: {},
+        cardOrders: orders,
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const state = createDefaultState();
+        state.totalScore = typeof parsed.totalScore === 'number' ? parsed.totalScore : 0;
+        if (GENRES.some(g => g.id === parsed.activeGenreId)) {
+          state.activeGenreId = parsed.activeGenreId;
+        }
+        if (parsed.revealedIds && typeof parsed.revealedIds === 'object') {
+          state.revealedIds = parsed.revealedIds;
+        }
+        if (parsed.cardOrders && typeof parsed.cardOrders === 'object') {
+          GENRES.forEach(g => {
+            if (Array.isArray(parsed.cardOrders[g.id]) && parsed.cardOrders[g.id].length === g.items.length) {
+              state.cardOrders[g.id] = parsed.cardOrders[g.id];
+            }
+          });
+        }
+        return state;
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // ストレージ非対応時はメモリ上で動作
+      }
+    }
+
+    let appState = loadState();
+
+    // =========================================================================
+    // 3. ヘルパー関数
+    // =========================================================================
+    function getPoints(difficulty) {
+      return difficulty * 10; // ★1=10, ★2=20, ★3=30
+    }
+
+    function getStars(difficulty) {
+      return '★'.repeat(difficulty) + '☆'.repeat(3 - difficulty);
+    }
+
+    function getGenreStats(genre) {
+      const meijiItems = genre.items.filter(i => i.era === '明治');
+      const foundMeiji = meijiItems.filter(i => appState.revealedIds[i.id]).length;
+      return {
+        meijiTotal: meijiItems.length,
+        foundMeiji,
+        remainingMeiji: meijiItems.length - foundMeiji,
+        isCleared: foundMeiji === meijiItems.length
+      };
+    }
+
+    function getTotalMeijiAll() {
+      return GENRES.reduce((sum, g) => sum + getGenreStats(g).meijiTotal, 0);
+    }
+
+    function getTotalFoundMeiji() {
+      return GENRES.reduce((sum, g) => sum + getGenreStats(g).foundMeiji, 0);
+    }
+
+    // =========================================================================
+    // 4. 画面描画関数
+    // =========================================================================
+    function renderAll() {
+      document.getElementById('total-score').textContent = appState.totalScore;
+      document.getElementById('total-found').textContent = getTotalFoundMeiji();
+      document.getElementById('total-meiji-all').textContent = getTotalMeijiAll();
+
+      renderTabs();
+      renderCurrentGenre();
+    }
+
+    function renderTabs() {
+      const nav = document.getElementById('genre-tabs');
+      nav.innerHTML = '';
+
+      GENRES.forEach(genre => {
+        const stats = getGenreStats(genre);
+        const isActive = (genre.id === appState.activeGenreId);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'px-3 py-2.5 sm:py-3 rounded-xl bg-navy text-paper border-2 border-gold shadow-md transition text-left sm:text-center'
+          : 'px-3 py-2.5 sm:py-3 rounded-xl bg-white/85 hover:bg-paperDark text-navy border-2 border-navy/20 transition text-left sm:text-center';
+
+        const statusBadge = stats.isCleared
+          ? `<span class="inline-block ml-1 px-1.5 py-0.5 rounded bg-gold text-navy text-[10px] font-bold">完</span>`
+          : `<span class="inline-block ml-1 text-[11px] opacity-85">残り${stats.remainingMeiji}枚</span>`;
+
+        btn.innerHTML = `
+          <div class="font-serif font-bold text-sm sm:text-base flex items-center sm:justify-center gap-1.5">
+            <span>${genre.icon}</span>
+            <span class="truncate">${genre.title}</span>
+          </div>
+          <div class="text-[11px] mt-0.5 ${isActive ? 'text-goldLight' : 'text-ink/70'} font-medium">
+            明治 ${stats.foundMeiji}/${stats.meijiTotal} ${statusBadge}
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          appState.activeGenreId = genre.id;
+          saveState();
+          renderAll();
+        });
+        nav.appendChild(btn);
+      });
+    }
+
+    function renderCurrentGenre() {
+      const genre = GENRES.find(g => g.id === appState.activeGenreId) || GENRES[0];
+      const stats = getGenreStats(genre);
+
+      document.getElementById('current-genre-title').innerHTML = `<span>${genre.icon}</span><span>${genre.title}</span>`;
+      document.getElementById('current-genre-desc').textContent = `${genre.description}（明治${stats.meijiTotal}枚・ドボン${genre.items.length - stats.meijiTotal}枚）`;
+      document.getElementById('genre-remaining').textContent = stats.remainingMeiji;
+      document.getElementById('genre-found').textContent = stats.foundMeiji;
+      document.getElementById('genre-meiji-total').textContent = stats.meijiTotal;
+
+      // クリア祝福バナー
+      const clearBanner = document.getElementById('genre-clear-banner');
+      if (stats.isCleared) {
+        clearBanner.classList.remove('hidden');
+      } else {
+        clearBanner.classList.add('hidden');
+      }
+
+      // カード一覧
+      const grid = document.getElementById('cards-grid');
+      grid.innerHTML = '';
+
+      const order = appState.cardOrders[genre.id] || genre.items.map(i => i.id);
+      order.forEach(itemId => {
+        const item = genre.items.find(i => i.id === itemId);
+        if (!item) return;
+
+        const isRevealed = Boolean(appState.revealedIds[item.id]);
+        const isMeiji = (item.era === '明治');
+        const pts = getPoints(item.difficulty);
+
+        const card = document.createElement('button');
+        card.type = 'button';
+
+        if (!isRevealed) {
+          // 未開封カード
+          card.className = 'dobon-card rounded-2xl p-5 bg-white border-2 border-navy/80 shadow-md text-center flex flex-col items-center justify-between min-h-[205px] relative overflow-hidden group';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="px-2.5 py-0.5 rounded-full bg-navy text-goldLight text-xs font-bold tracking-wider">
+                ${getStars(item.difficulty)}
+              </span>
+              <span class="text-xs font-bold text-ink/65 bg-paperDark px-2 py-0.5 rounded">
+                ±${pts}点
+              </span>
+            </div>
+
+            <div class="illust-badge w-16 h-16 sm:w-[72px] sm:h-[72px] text-3xl sm:text-4xl my-2 group-hover:scale-110 transition-transform">
+              ${item.emoji}
+            </div>
+
+            <div class="font-serif font-extrabold text-xl text-ink group-hover:text-brick transition leading-snug mb-2">
+              ${item.name}
+            </div>
+
+            <div class="w-full text-center text-xs font-bold text-navy/60 group-hover:text-brick border-t border-dashed border-gold/50 pt-2">
+              クリックしてめくる
+            </div>
+          `;
+        } else if (isMeiji) {
+          // めくり済み：正解（明治生まれ）緑〜金系
+          card.className = 'dobon-card revealed animate-reveal rounded-2xl p-5 bg-gradient-to-b from-emerald-50 to-amber-50/70 border-2 border-meijiGreen shadow-sm text-center flex flex-col items-center justify-between min-h-[205px]';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="px-2.5 py-0.5 rounded-full bg-meijiGreen text-white text-xs font-bold">
+                ○ 明治生まれ！
+              </span>
+              <span class="text-xs font-extrabold text-meijiGreen">
+                +${pts}点
+              </span>
+            </div>
+
+            <div class="illust-badge w-16 h-16 sm:w-[72px] sm:h-[72px] text-3xl sm:text-4xl my-2 border-meijiGreen">
+              ${item.emoji}
+            </div>
+
+            <div class="font-serif font-extrabold text-lg sm:text-xl text-meijiGreen leading-snug mb-2">
+              ${item.name}
+            </div>
+
+            <div class="w-full flex items-center justify-between text-[11px] font-medium text-meijiGreen/80 border-t border-meijiGreen/20 pt-2">
+              <span>${getStars(item.difficulty)}</span>
+              <span>解説を見る →</span>
+            </div>
+          `;
+        } else {
+          // めくり済み：ドボン（江戸以前・大正以降）えんじ色系
+          card.className = 'dobon-card revealed animate-reveal rounded-2xl p-5 bg-rose-50/90 border-2 border-brick shadow-sm text-center flex flex-col items-center justify-between min-h-[205px]';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="px-2.5 py-0.5 rounded-full bg-brick text-white text-xs font-bold">
+                × ドボン（${item.era}）
+              </span>
+              <span class="text-xs font-extrabold text-brick">
+                -${pts}点
+              </span>
+            </div>
+
+            <div class="illust-badge w-16 h-16 sm:w-[72px] sm:h-[72px] text-3xl sm:text-4xl my-2 border-brick">
+              ${item.emoji}
+            </div>
+
+            <div class="font-serif font-extrabold text-lg sm:text-xl text-brick leading-snug mb-2">
+              ${item.name}
+            </div>
+
+            <div class="w-full flex items-center justify-between text-[11px] font-medium text-brick/80 border-t border-brick/20 pt-2">
+              <span>${getStars(item.difficulty)}</span>
+              <span>解説を見る →</span>
+            </div>
+          `;
+        }
+
+        card.addEventListener('click', () => handleCardClick(item));
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 5. カード選択・解説モーダル制御
+    // =========================================================================
+    function handleCardClick(item) {
+      const alreadyRevealed = Boolean(appState.revealedIds[item.id]);
+      const isMeiji = (item.era === '明治');
+      const pts = getPoints(item.difficulty);
+
+      if (!alreadyRevealed) {
+        appState.revealedIds[item.id] = true;
+        appState.totalScore += isMeiji ? pts : -pts;
+        saveState();
+        renderAll();
+      }
+
+      openExplanationModal(item, alreadyRevealed);
+    }
+
+    function openExplanationModal(item, isReview) {
+      const isMeiji = (item.era === '明治');
+      const pts = getPoints(item.difficulty);
+
+      const modal = document.getElementById('explanation-modal');
+      const modalCard = document.getElementById('explanation-modal-card');
+      const badge = document.getElementById('modal-badge');
+      const delta = document.getElementById('modal-score-delta');
+      const emojiEl = document.getElementById('modal-emoji');
+
+      modalCard.classList.remove('animate-pop', 'animate-shake');
+      void modalCard.offsetWidth;
+
+      emojiEl.textContent = item.emoji;
+      emojiEl.style.borderColor = isMeiji ? '#1e6b4f' : '#8b1e24';
+
+      if (isMeiji) {
+        badge.textContent = '○ 明治生まれ！';
+        badge.className = 'inline-flex items-center gap-2 px-5 py-1.5 rounded-full font-serif font-extrabold text-base sm:text-lg text-white shadow mb-2 bg-meijiGreen';
+        delta.textContent = isReview ? `獲得済み (+${pts}点)` : `+${pts}点`;
+        delta.className = 'font-serif font-extrabold text-2xl sm:text-3xl mb-1 text-meijiGreen';
+        modalCard.classList.add('animate-pop');
+      } else {
+        badge.textContent = `× ドボン！（${item.era}）`;
+        badge.className = 'inline-flex items-center gap-2 px-5 py-1.5 rounded-full font-serif font-extrabold text-base sm:text-lg text-white shadow mb-2 bg-brick';
+        delta.textContent = isReview ? `減点済み (-${pts}点)` : `-${pts}点`;
+        delta.className = 'font-serif font-extrabold text-2xl sm:text-3xl mb-1 text-brick';
+        modalCard.classList.add(isReview ? 'animate-pop' : 'animate-shake');
+      }
+
+      document.getElementById('modal-item-name').textContent = item.name;
+      document.getElementById('modal-era').textContent = item.era;
+      document.getElementById('modal-stars').textContent = getStars(item.difficulty);
+      document.getElementById('modal-explanation').textContent = item.explanation;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeExplanationModal() {
+      document.getElementById('explanation-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 6. イベントリスナー登録
+    // =========================================================================
+    document.getElementById('btn-close-modal').addEventListener('click', closeExplanationModal);
+    document.getElementById('explanation-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'explanation-modal') closeExplanationModal();
+    });
+
+    // 次のジャンルへボタン
+    document.getElementById('btn-next-genre').addEventListener('click', () => {
+      const idx = GENRES.findIndex(g => g.id === appState.activeGenreId);
+      const nextGenre = GENRES[(idx + 1) % GENRES.length];
+      appState.activeGenreId = nextGenre.id;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // リセットモーダル制御
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('btn-open-reset').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+    });
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+    });
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      appState = createDefaultState();
+      saveState();
+      renderAll();
+      resetModal.classList.add('hidden');
+    });
+
+    // 初期描画
+    renderAll();
+  </script>
+</body>
+</html>
